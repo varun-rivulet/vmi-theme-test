@@ -43,7 +43,7 @@
     "name": "menu",
     "label": "Navigation menu",
     "help_text": "Choose a menu from Settings > Content > Navigation menus. Leave empty to use the default menu. Both menu styles show up to 3 levels.",
-    "default": null
+    "default": 436900631257
   },
   {
     "type": "choice",
