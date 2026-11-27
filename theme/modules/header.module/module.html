@@ -1,0 +1,156 @@
+{# Header #}
+{% macro link_attrs(link, fallback) %}{% set url = link.url %}{% set href = url.href or fallback or "" %}{% if href and url.type == "EMAIL_ADDRESS" and "mailto:" not in href %}{% set href = "mailto:" ~ href %}{% endif %}{% if href and url.type in ["PHONE", "PHONE_NUMBER"] and "tel:" not in href %}{% set href = "tel:" ~ href %}{% endif %}{% set rel = [] %}{% if link.open_in_new_tab %}{% do rel.append("noopener") %}{% do rel.append("noreferrer") %}{% endif %}{% if link.no_follow %}{% do rel.append("nofollow") %}{% endif %}{% if link.sponsored %}{% do rel.append("sponsored") %}{% endif %}{% if link.user_generated_content %}{% do rel.append("ugc") %}{% endif %}{% if href %} href="{{ href|escape_attr }}"{% endif %}{% if link.open_in_new_tab %} target="_blank"{% endif %}{% if rel %} rel="{{ rel|join(' ') }}"{% endif %}{% endmacro %}
+{% macro node_link(node, cls) %}{% if node.url %}<a class="{{ cls }}" href="{{ node.url|escape_attr }}"{% if node.linkTarget == "_blank" %} target="_blank" rel="noopener noreferrer"{% endif %}{% if node.activeNode %} aria-current="page"{% endif %}>{{ node.label|escape_html }}</a>{% else %}<span class="{{ cls }} is-label">{{ node.label|escape_html }}</span>{% endif %}{% endmacro %}
+{% macro chevron() %}<svg class="site-header-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endmacro %}
+{% macro arrow() %}<svg class="btn-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endmacro %}
+{% set s = module.style %}
+{% set logo = module.logo %}
+{% set header_cta = module.cta %}
+{% set is_mega = module.menu_type == "mega" %}
+{% set nav = menu(module.menu or "default") %}
+{% set nav_items = nav.children if nav and nav.children else [] %}
+{% set has_logo_image = logo.image.src %}
+{% set logo_src = logo.image.src if has_logo_image else get_asset_url("../../images/logo-placeholder.svg") %}
+{% set logo_width = logo.image.width if has_logo_image else 160 %}
+{% set logo_height = logo.image.height if has_logo_image else 40 %}
+{% set logo_alt = ((logo.image.alt or "")|trim if has_logo_image else "") or "Home" %}
+{% set has_link_cta = header_cta.type == "link" and (header_cta.text or "")|trim and (header_cta.link.url.href or is_in_editor) %}
+{% set utility_items = [] %}
+{% for item in module.utility %}{% if (item.text or "")|trim and (item.link.url.href or is_in_editor) %}{% do utility_items.append(item) %}{% endif %}{% endfor %}
+{% set has_search = module.search.show %}
+{% set has_top_right = utility_items or has_search %}
+{% set has_bar = nav_items or has_link_cta %}
+{% if s.bar.start.color or s.bar.end.color %}
+  {% require_css %}
+  <style>
+  {% scope_css %}
+  .site-header-bar{background-image:linear-gradient(90deg,{{ s.bar.start.color or "var(--color-accent)" }},{{ s.bar.end.color or "var(--color-dark)" }})}
+  {% end_scope_css %}
+  </style>
+  {% end_require_css %}
+{% endif %}
+{% set classes = ["site-header"] %}
+{% if not s.border %}{% do classes.append("is-borderless") %}{% endif %}
+<header class="{{ classes|join(' ') }}" data-site-header{% if is_mega %} data-mega{% endif %}{% if s.sticky %} data-sticky{% endif %}>
+  <div class="site-header-inner container">
+    <div class="site-header-top flex flex-wrap items-center justify-between">
+      <div class="site-header-logo flex items-center">
+        <a{{ link_attrs(logo.link, "/") }}>
+          <img src="{{ logo_src }}" alt="{{ logo_alt|escape_attr }}"{% if logo_width %} width="{{ logo_width }}"{% endif %}{% if logo_height %} height="{{ logo_height }}"{% endif %} loading="eager">
+        </a>
+      </div>
+      {% if has_top_right %}
+        <div class="site-header-utility flex flex-wrap items-center">
+          {% for item in utility_items %}
+            <a class="btn btn-{{ item.style or 'primary' }}"{{ link_attrs(item.link, "") }}>{{ item.text|escape_html }}</a>
+          {% endfor %}
+          {% if has_search %}
+            <form class="site-header-search relative" action="/hs-search-results" method="get" role="search">
+              <label class="visually-hidden" for="siteHeaderSearch">Search</label>
+              <input id="siteHeaderSearch" class="site-header-search-input w-100" type="search" name="term" placeholder="{{ (module.search.placeholder or 'Search')|escape_attr }}" autocomplete="off">
+              <button class="site-header-search-button inline-flex items-center justify-center cursor-pointer" type="submit"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="visually-hidden">Search</span></button>
+            </form>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+    {% if has_bar %}
+      <div class="site-header-bar relative flex items-center justify-between">
+        {% if nav_items %}
+          <div id="siteHeaderPanel" class="site-header-panel flex items-stretch">
+            <nav class="site-header-nav flex site-header-nav-{{ 'mega site-header-mega-cols-' ~ (module.mega_columns or '4') if is_mega else 'simple' }}" aria-label="Main navigation">
+              <ul class="site-header-menu flex flex-wrap items-stretch list-reset">
+                {% for item in nav_items %}
+                  {% set sub_id = "siteHeaderSub" ~ loop.index %}
+                  {% set ns = namespace(card=none) %}
+                  {% if not is_mega and item.children %}{% for card in module.featured %}{% if (card.menu_item or "")|trim|lower == (item.label or "")|trim|lower and (card.title or "")|trim %}{% set ns.card = card %}{% endif %}{% endfor %}{% endif %}
+                  <li class="site-header-item relative flex items-center{% if item.children %} has-children{% endif %}{% if ns.card %} has-feature{% endif %}{% if item.activeBranch or item.activeNode %} is-active{% endif %}"{% if item.children %} data-header-item{% endif %}>
+                    <div class="site-header-item-row flex items-center">
+                      {{ node_link(item, "site-header-link relative inline-flex items-center") }}
+                      {% if item.children %}
+                        <button class="site-header-sub-toggle inline-flex items-center justify-center cursor-pointer" type="button" aria-expanded="false" aria-controls="{{ sub_id }}" data-header-sub-toggle>{{ chevron() }}<span class="visually-hidden">{{ item.label|escape_html }} submenu</span></button>
+                      {% endif %}
+                    </div>
+                    {% if item.children %}
+                      <div id="{{ sub_id }}" class="site-header-dropdown">
+                        {% if is_mega %}
+                          <div class="site-header-mega container">
+                            <ul class="site-header-mega-grid grid list-reset">
+                              {% for column in item.children %}
+                                <li class="site-header-mega-col">
+                                  {{ node_link(column, "site-header-mega-heading") }}
+                                  {% if column.children %}
+                                    <ul class="site-header-mega-list list-reset">
+                                      {% for child in column.children %}
+                                        <li>{{ node_link(child, "site-header-mega-link") }}</li>
+                                      {% endfor %}
+                                    </ul>
+                                  {% endif %}
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          </div>
+                        {% else %}
+                          <div class="site-header-dropdown-inner flex items-start">
+                            <ul class="site-header-sublist list-reset">
+                              {% for child in item.children %}
+                                {% if child.children %}
+                                  {% set fly_id = sub_id ~ "-" ~ loop.index %}
+                                  <li class="site-header-subitem relative has-children" data-header-item>
+                                    <div class="site-header-subitem-row relative flex items-stretch">
+                                      {{ node_link(child, "site-header-sublink flex items-center justify-between") }}
+                                      <button class="site-header-subtoggle inline-flex items-center justify-center cursor-pointer" type="button" aria-expanded="false" aria-controls="{{ fly_id }}" data-header-sub-toggle>{{ chevron() }}<span class="visually-hidden">{{ child.label|escape_html }} submenu</span></button>
+                                    </div>
+                                    <div id="{{ fly_id }}" class="site-header-flyout">
+                                      <ul class="site-header-sublist list-reset">
+                                        {% for grandchild in child.children %}
+                                          <li class="site-header-subitem relative">{{ node_link(grandchild, "site-header-sublink flex items-center justify-between") }}</li>
+                                        {% endfor %}
+                                      </ul>
+                                    </div>
+                                  </li>
+                                {% else %}
+                                  <li class="site-header-subitem relative">{{ node_link(child, "site-header-sublink flex items-center justify-between") }}</li>
+                                {% endif %}
+                              {% endfor %}
+                            </ul>
+                            {% if ns.card %}
+                              {% set card = ns.card %}
+                              <div class="site-header-feature relative overflow-hidden">
+                                {% if card.image.src %}<img class="site-header-feature-image absolute-fill w-100 h-100 object-cover" src="{{ card.image.src }}" alt="" loading="lazy"{% if card.image.width %} width="{{ card.image.width }}"{% endif %}{% if card.image.height %} height="{{ card.image.height }}"{% endif %}>{% endif %}
+                                <div class="site-header-feature-body relative flex flex-column">
+                                  <p class="site-header-feature-title m-0">{{ card.title|escape_html }}</p>
+                                  {% if (card.text or "")|trim %}<p class="site-header-feature-text m-0">{{ card.text|escape_html }}</p>{% endif %}
+                                  {% if (card.button_text or "")|trim and (card.link.url.href or is_in_editor) %}
+                                    <div><a class="btn btn-accent has-arrow"{{ link_attrs(card.link, "") }}>{{ card.button_text|escape_html }}{{ arrow() }}</a></div>
+                                  {% endif %}
+                                </div>
+                              </div>
+                            {% endif %}
+                          </div>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </nav>
+          </div>
+        {% endif %}
+        {% if has_link_cta %}
+          <div class="site-header-cta flex items-center">
+            <a class="btn btn-{{ header_cta.style or 'white-outline' }}{% if header_cta.arrow %} has-arrow{% endif %}"{{ link_attrs(header_cta.link, "") }}>{{ header_cta.text|escape_html }}{% if header_cta.arrow %}{{ arrow() }}{% endif %}</a>
+          </div>
+        {% endif %}
+        {% if nav_items %}
+          <button class="site-header-toggle cursor-pointer" type="button" aria-expanded="false" aria-controls="siteHeaderPanel" data-header-toggle>
+            <svg class="site-header-icon-open" xmlns="http://www.w3.org/2000/svg" width="36" height="24" viewBox="0 0 36 24" fill="none" aria-hidden="true" focusable="false"><path d="M0 2h36M0 12h36M0 22h36" stroke="currentColor" stroke-width="3"/></svg>
+            <svg class="site-header-icon-close" xmlns="http://www.w3.org/2000/svg" width="36" height="24" viewBox="0 0 36 24" fill="none" aria-hidden="true" focusable="false"><path d="M8 1l20 22M28 1 8 23" stroke="currentColor" stroke-width="3"/></svg>
+            <span class="visually-hidden">Menu</span>
+          </button>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</header>
+{% if is_mega and nav_items %}<div class="site-header-overlay" aria-hidden="true"></div>{% endif %}

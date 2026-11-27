@@ -1,0 +1,1175 @@
+[
+  {
+    "type": "group",
+    "name": "logo",
+    "label": "Logo",
+    "expanded": true,
+    "children": [
+      {
+        "type": "image",
+        "name": "image",
+        "label": "Logo image",
+        "resizable": false,
+        "show_loading": false,
+        "help_text": "Alt text is required, especially when the logo is linked (it becomes the link name). Leave the image empty to hide the logo. The logo is shown 150px wide on desktop (smaller on tablet and mobile); its height follows the image proportions.",
+        "default": {
+          "src": "https://51597413.fs1.hubspotusercontent-na2.net/hubfs/51597413/VMI%20Assets/Images/vmi-logo-white.svg",
+          "alt": "Virginia Mason Institute",
+          "width": 273,
+          "height": 67,
+          "loading": "lazy"
+        }
+      },
+      {
+        "type": "link",
+        "name": "link",
+        "label": "Logo link",
+        "show_advanced_rel_options": true,
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "/",
+            "content_id": null
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        },
+        "help_text": "Usually the home page. Leave empty for an unlinked logo."
+      }
+    ]
+  },
+  {
+    "type": "richtext",
+    "name": "description",
+    "label": "Description",
+    "default": ""
+  },
+  {
+    "type": "choice",
+    "name": "heading_tag",
+    "label": "Column heading tag",
+    "display": "select",
+    "choices": [
+      [
+        "h2",
+        "H2"
+      ],
+      [
+        "h3",
+        "H3"
+      ],
+      [
+        "h4",
+        "H4"
+      ],
+      [
+        "p",
+        "Paragraph"
+      ]
+    ],
+    "default": "h2",
+    "help_text": "Changes only the HTML tag of the column, contact and social headings; they look the same with every tag."
+  },
+  {
+    "type": "group",
+    "name": "newsletter",
+    "label": "Newsletter",
+    "expanded": false,
+    "children": [
+      {
+        "type": "text",
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "default": "Subscribe to our newsletter"
+      },
+      {
+        "type": "text",
+        "name": "text",
+        "label": "Text",
+        "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      },
+      {
+        "type": "form",
+        "name": "form",
+        "label": "Form",
+        "help_text": "The form uses Theme settings > Forms; in the footer the labels are white and the button uses the Accent style.",
+        "default": {
+          "form_id": "18287c15-3147-416d-b70e-3898f8ac593c",
+          "response_type": "inline",
+          "message": "<p>Thanks for subscribing.</p>"
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "columns",
+    "label": "Menu columns",
+    "expanded": false,
+    "occurrence": {
+      "min": 0,
+      "max": 4,
+      "default": 3,
+      "sorting_label_field": "columns.heading"
+    },
+    "help_text": "A column shows only when it has at least one link with text and a URL.",
+    "children": [
+      {
+        "type": "text",
+        "name": "heading",
+        "label": "Column heading",
+        "default": "",
+        "help_text": "Optional."
+      },
+      {
+        "type": "group",
+        "name": "links",
+        "label": "Links",
+        "expanded": false,
+        "occurrence": {
+          "min": 0,
+          "max": 12,
+          "default": 3,
+          "sorting_label_field": "columns.links.text"
+        },
+        "children": [
+          {
+            "type": "text",
+            "name": "text",
+            "label": "Link text",
+            "default": "Link text",
+            "help_text": "A link needs both text and a URL to show."
+          },
+          {
+            "type": "link",
+            "name": "link",
+            "label": "Link",
+            "show_advanced_rel_options": true,
+            "default": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          },
+          {
+            "type": "group",
+            "name": "sublinks",
+            "label": "Sub-links",
+            "expanded": false,
+            "help_text": "Optional. With sub-links, this item becomes an open/close toggle (its own link is not used) and the sub-links show below it.",
+            "occurrence": {
+              "min": 0,
+              "max": 10,
+              "default": 0,
+              "sorting_label_field": "columns.links.sublinks.text"
+            },
+            "children": [
+              {
+                "type": "text",
+                "name": "text",
+                "label": "Link text",
+                "default": "Link text"
+              },
+              {
+                "type": "link",
+                "name": "link",
+                "label": "Link",
+                "show_advanced_rel_options": true,
+                "default": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              }
+            ],
+            "default": []
+          }
+        ],
+        "default": [
+          {
+            "text": "Link text",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          },
+          {
+            "text": "Link text",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          },
+          {
+            "text": "Link text",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ]
+      }
+    ],
+    "default": [
+      {
+        "heading": "",
+        "links": [
+          {
+            "text": "Careers",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "sublinks": []
+          },
+          {
+            "text": "Governance",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "sublinks": []
+          },
+          {
+            "text": "Privacy Policy",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "sublinks": []
+          },
+          {
+            "text": "Terms of Service",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "sublinks": []
+          }
+        ]
+      },
+      {
+        "heading": "",
+        "links": [
+          {
+            "text": "Our Approach",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "sublinks": []
+          },
+          {
+            "text": "Our Offerings",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "sublinks": [
+              {
+                "text": "Sub-page link",
+                "link": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              },
+              {
+                "text": "Sub-page link",
+                "link": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              }
+            ]
+          },
+          {
+            "text": "Learning",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "sublinks": [
+              {
+                "text": "Certifications",
+                "link": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              },
+              {
+                "text": "Foundations of Healthcare Improvement",
+                "link": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              },
+              {
+                "text": "Healthcare Improvement for Leaders",
+                "link": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              },
+              {
+                "text": "Advanced Daily Management",
+                "link": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              },
+              {
+                "text": "Advanced Healthcare Improvement Training",
+                "link": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              },
+              {
+                "text": "Strategic Leadership in Healthcare Improvement",
+                "link": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              },
+              {
+                "text": "Improving Flow",
+                "link": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              }
+            ]
+          },
+          {
+            "text": "About Us",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "sublinks": [
+              {
+                "text": "Sub-page link",
+                "link": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              },
+              {
+                "text": "Sub-page link",
+                "link": {
+                  "url": {
+                    "type": "EXTERNAL",
+                    "href": "#",
+                    "content_id": null
+                  },
+                  "open_in_new_tab": false,
+                  "no_follow": false
+                }
+              }
+            ]
+          },
+          {
+            "text": "Events",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "sublinks": []
+          },
+          {
+            "text": "Knowledge Center",
+            "link": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "#",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "sublinks": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "cta",
+    "label": "Footer button",
+    "expanded": false,
+    "children": [
+      {
+        "type": "text",
+        "name": "text",
+        "label": "Button text",
+        "default": "Get In Touch",
+        "help_text": "The button shows only with text and a link (in the editor also without a link)."
+      },
+      {
+        "type": "choice",
+        "name": "style",
+        "label": "Button style",
+        "display": "select",
+        "choices": [
+          [
+            "primary",
+            "Primary"
+          ],
+          [
+            "secondary",
+            "Secondary"
+          ],
+          [
+            "white",
+            "White"
+          ],
+          [
+            "accent",
+            "Accent"
+          ],
+          [
+            "primary-outline",
+            "Primary outline"
+          ],
+          [
+            "secondary-outline",
+            "Secondary outline"
+          ],
+          [
+            "white-outline",
+            "White outline"
+          ]
+        ],
+        "default": "white-outline"
+      },
+      {
+        "type": "boolean",
+        "name": "arrow",
+        "label": "Show arrow",
+        "display": "toggle",
+        "default": true
+      },
+      {
+        "type": "link",
+        "name": "link",
+        "label": "Button link",
+        "show_advanced_rel_options": true,
+        "default": {
+          "url": {
+            "type": "EXTERNAL",
+            "href": "#",
+            "content_id": null
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "name": "contact",
+    "label": "Contact",
+    "expanded": false,
+    "children": [
+      {
+        "type": "text",
+        "name": "heading",
+        "label": "Contact heading",
+        "default": "",
+        "help_text": "Optional."
+      },
+      {
+        "type": "group",
+        "name": "items",
+        "label": "Contact items",
+        "expanded": false,
+        "occurrence": {
+          "min": 0,
+          "max": 4,
+          "default": 3,
+          "sorting_label_field": "contact.items.text"
+        },
+        "children": [
+          {
+            "type": "choice",
+            "name": "type",
+            "label": "Type",
+            "display": "select",
+            "choices": [
+              [
+                "email",
+                "Email"
+              ],
+              [
+                "phone",
+                "Phone"
+              ],
+              [
+                "address",
+                "Address"
+              ]
+            ],
+            "default": "email",
+            "help_text": "Sets the icon. Email and phone link automatically (mailto: / tel:) from the text."
+          },
+          {
+            "type": "text",
+            "name": "text",
+            "label": "Text",
+            "default": "",
+            "help_text": "The email address, phone number or address as it should appear."
+          },
+          {
+            "type": "link",
+            "name": "link",
+            "label": "Link (optional)",
+            "show_advanced_rel_options": true,
+            "default": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            },
+            "help_text": "Overrides the automatic email/phone link, or links an address to a map."
+          }
+        ],
+        "default": []
+      }
+    ],
+    "default": {
+      "heading": "",
+      "items": []
+    }
+  },
+  {
+    "type": "group",
+    "name": "social",
+    "label": "Social links",
+    "expanded": false,
+    "children": [
+      {
+        "type": "text",
+        "name": "heading",
+        "label": "Social heading",
+        "default": "",
+        "help_text": "Optional."
+      },
+      {
+        "type": "group",
+        "name": "items",
+        "label": "Social links",
+        "expanded": false,
+        "occurrence": {
+          "min": 0,
+          "max": 8,
+          "default": 3,
+          "sorting_label_field": "social.items.platform"
+        },
+        "help_text": "A social link shows only when it has a URL.",
+        "children": [
+          {
+            "type": "choice",
+            "name": "platform",
+            "label": "Platform",
+            "display": "select",
+            "choices": [
+              [
+                "facebook",
+                "Facebook"
+              ],
+              [
+                "instagram",
+                "Instagram"
+              ],
+              [
+                "linkedin",
+                "LinkedIn"
+              ],
+              [
+                "x",
+                "X"
+              ],
+              [
+                "youtube",
+                "YouTube"
+              ],
+              [
+                "tiktok",
+                "TikTok"
+              ],
+              [
+                "other",
+                "Other (globe icon)"
+              ]
+            ],
+            "default": "linkedin",
+            "help_text": "Sets the icon and the accessible name."
+          },
+          {
+            "type": "link",
+            "name": "link",
+            "label": "Profile URL",
+            "show_advanced_rel_options": true,
+            "default": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ],
+        "default": []
+      }
+    ],
+    "default": {
+      "heading": "",
+      "items": []
+    }
+  },
+  {
+    "type": "group",
+    "name": "bottom",
+    "label": "Bottom bar",
+    "expanded": false,
+    "children": [
+      {
+        "type": "richtext",
+        "name": "copyright",
+        "label": "Copyright text",
+        "help_text": "Type {{ year }} where the current year should appear; it is replaced on the live page, e.g. © {{ year }} Company name.",
+        "default": ""
+      },
+      {
+        "type": "group",
+        "name": "legal_links",
+        "label": "Legal links",
+        "expanded": false,
+        "occurrence": {
+          "min": 0,
+          "max": 5,
+          "default": 2,
+          "sorting_label_field": "bottom.legal_links.text"
+        },
+        "children": [
+          {
+            "type": "text",
+            "name": "text",
+            "label": "Link text",
+            "default": "Link text",
+            "help_text": "A link needs both text and a URL to show."
+          },
+          {
+            "type": "link",
+            "name": "link",
+            "label": "Link",
+            "show_advanced_rel_options": true,
+            "default": {
+              "url": {
+                "type": "EXTERNAL",
+                "href": "",
+                "content_id": null
+              },
+              "open_in_new_tab": false,
+              "no_follow": false
+            }
+          }
+        ],
+        "default": []
+      }
+    ],
+    "default": {
+      "copyright": "",
+      "legal_links": []
+    }
+  },
+  {
+    "type": "group",
+    "name": "style",
+    "label": "Style",
+    "expanded": false,
+    "tab": "STYLE",
+    "children": [
+      {
+        "type": "group",
+        "name": "spacing",
+        "label": "Spacing",
+        "expanded": false,
+        "children": [
+          {
+            "type": "choice",
+            "name": "preset",
+            "label": "Padding",
+            "display": "select",
+            "choices": [
+              [
+                "s",
+                "Small"
+              ],
+              [
+                "m",
+                "Medium"
+              ],
+              [
+                "l",
+                "Large"
+              ]
+            ],
+            "default": "m",
+            "help_text": "Top and bottom padding from Theme settings > Spacing > Section padding. Each preset has its own value per breakpoint.",
+            "visibility_rules": "ADVANCED",
+            "advanced_visibility": {
+              "boolean_operator": "AND",
+              "criteria": [
+                {
+                  "controlling_field_path": "style.spacing.change_spacing",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "false"
+                }
+              ]
+            }
+          },
+          {
+            "type": "boolean",
+            "name": "change_spacing",
+            "label": "Custom spacing",
+            "display": "toggle",
+            "default": true,
+            "help_text": "Off: the padding preset above, the same top and bottom (Theme settings > Spacing > Section padding). On: your own padding per breakpoint for the footer."
+          },
+          {
+            "type": "spacing",
+            "name": "desktop",
+            "label": "Desktop & ≤1366.98px",
+            "visibility": {
+              "hidden_subfields": {
+                "margin": true
+              }
+            },
+            "limits": {
+              "padding": {
+                "top": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "right": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "bottom": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "left": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                }
+              }
+            },
+            "default": {
+              "padding": {
+                "top": {
+                  "value": 48,
+                  "units": "px"
+                },
+                "bottom": {
+                  "value": 72,
+                  "units": "px"
+                }
+              }
+            },
+            "help_text": "All four sides apply from this breakpoint down. A side left empty keeps the value from the larger breakpoint (on Desktop: no padding).",
+            "visibility_rules": "ADVANCED",
+            "advanced_visibility": {
+              "boolean_operator": "AND",
+              "criteria": [
+                {
+                  "controlling_field_path": "style.spacing.change_spacing",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "true"
+                }
+              ]
+            }
+          },
+          {
+            "type": "spacing",
+            "name": "laptop",
+            "label": "≤1200.98px",
+            "visibility": {
+              "hidden_subfields": {
+                "margin": true
+              }
+            },
+            "limits": {
+              "padding": {
+                "top": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "right": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "bottom": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "left": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                }
+              }
+            },
+            "default": {
+              "padding": {
+                "top": {
+                  "value": 48,
+                  "units": "px"
+                },
+                "bottom": {
+                  "value": 72,
+                  "units": "px"
+                }
+              }
+            },
+            "help_text": "All four sides apply from this breakpoint down. A side left empty keeps the value from the larger breakpoint (on Desktop: no padding).",
+            "visibility_rules": "ADVANCED",
+            "advanced_visibility": {
+              "boolean_operator": "AND",
+              "criteria": [
+                {
+                  "controlling_field_path": "style.spacing.change_spacing",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "true"
+                }
+              ]
+            }
+          },
+          {
+            "type": "spacing",
+            "name": "tablet",
+            "label": "≤991.98px",
+            "visibility": {
+              "hidden_subfields": {
+                "margin": true
+              }
+            },
+            "limits": {
+              "padding": {
+                "top": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "right": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "bottom": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "left": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                }
+              }
+            },
+            "default": {
+              "padding": {
+                "top": {
+                  "value": 56,
+                  "units": "px"
+                },
+                "bottom": {
+                  "value": 56,
+                  "units": "px"
+                }
+              }
+            },
+            "help_text": "All four sides apply from this breakpoint down. A side left empty keeps the value from the larger breakpoint (on Desktop: no padding).",
+            "visibility_rules": "ADVANCED",
+            "advanced_visibility": {
+              "boolean_operator": "AND",
+              "criteria": [
+                {
+                  "controlling_field_path": "style.spacing.change_spacing",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "true"
+                }
+              ]
+            }
+          },
+          {
+            "type": "spacing",
+            "name": "mobile",
+            "label": "≤767.98px",
+            "visibility": {
+              "hidden_subfields": {
+                "margin": true
+              }
+            },
+            "limits": {
+              "padding": {
+                "top": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "right": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "bottom": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                },
+                "left": {
+                  "min": 0,
+                  "max": 400,
+                  "units": [
+                    "px"
+                  ]
+                }
+              }
+            },
+            "default": {
+              "padding": {
+                "top": {
+                  "value": 56,
+                  "units": "px"
+                },
+                "bottom": {
+                  "value": 56,
+                  "units": "px"
+                }
+              }
+            },
+            "help_text": "All four sides apply from this breakpoint down. A side left empty keeps the value from the larger breakpoint (on Desktop: no padding).",
+            "visibility_rules": "ADVANCED",
+            "advanced_visibility": {
+              "boolean_operator": "AND",
+              "criteria": [
+                {
+                  "controlling_field_path": "style.spacing.change_spacing",
+                  "operator": "EQUAL",
+                  "controlling_value_regex": "true"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "background",
+        "label": "Background",
+        "children": [
+          {
+            "type": "color",
+            "name": "start",
+            "label": "Gradient start (left)",
+            "show_opacity": false,
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global_colors.accent.color"
+              }
+            },
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "type": "color",
+            "name": "end",
+            "label": "Gradient end (right)",
+            "show_opacity": false,
+            "inherited_value": {
+              "property_value_paths": {
+                "color": "theme.global_colors.dark.color"
+              }
+            },
+            "default": {
+              "opacity": 100
+            }
+          },
+          {
+            "type": "boolean",
+            "name": "lines",
+            "label": "Decorative lines",
+            "display": "toggle",
+            "default": true
+          }
+        ]
+      }
+    ]
+  }
+]

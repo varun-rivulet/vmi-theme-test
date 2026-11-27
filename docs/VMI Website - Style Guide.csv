@@ -1,0 +1,119 @@
+﻿Style Guide,,,,,,,,,,Project Detail
+Project,VMI Website test
+Design source,https://www.figma.com/design/P64cJbcD1joNxLqH7UJLiO/VMI-Website-for-Dev--1-
+HubSpot portal ID,51597413
+HubSpot logins,In 1Password (never in this sheet)
+Adobe Fonts kit,(none)
+Generated from,theme/fields.json (theme settings defaults) by tools/style-guide.js,,,,,,,,,Generated 2026-11-27
+
+Typography,Font family,Font source,CSS variable,Desktop,Laptop ≤1366.98,Laptop ≤1200.98,Tablet ≤991.98,Mobile ≤767.98,Weight,Line height,Color,Notes
+H1,Plus Jakarta Sans,GOOGLE,--h1-font,64px,60px,56px,48px,40px,800,1.25,#55A63A,transform: none
+H2,Plus Jakarta Sans,GOOGLE,--h2-font,48px,44px,40px,36px,32px,800,1.25,#55A63A,transform: none
+H3,Plus Jakarta Sans,GOOGLE,--h3-font,40px,38px,36px,32px,28px,700,1.25,#54565A,transform: none
+H4,Plus Jakarta Sans,GOOGLE,--h4-font,32px,30px,28px,26px,24px,700,1.25,#54565A,transform: none
+H5,Plus Jakarta Sans,GOOGLE,--h5-font,24px,24px,22px,20px,20px,700,1.25,#54565A,transform: none
+H6,Plus Jakarta Sans,GOOGLE,--h6-font,20px,20px,18px,18px,18px,700,1.5,#54565A,transform: none
+Body (p),Plus Jakarta Sans,GOOGLE,--body-font,16px,16px,16px,16px,16px,500,1.5,#54565A,
+"Large body (intro, .text-lg)",Plus Jakarta Sans,GOOGLE,--fs-lg,20px,20px,18px,18px,18px,500,1.5,#54565A,class .text-lg
+Small text (.text-sm),Plus Jakarta Sans,GOOGLE,--fs-sm,12px,12px,12px,12px,12px,500,1.25,#54565A,class .text-sm
+Eyebrow / small text,Plus Jakarta Sans,GOOGLE,--eyebrow-font,18px,18px,18px,18px,18px,800,,#55A63A,"uppercase: true; letter spacing 2px; also form help text, blog meta, footer bottom bar"
+Links,Plus Jakarta Sans,GOOGLE,--link-font,,,,,,700,,#1073C0,hover #55A63A; underline offset 4px (rich text only)
+
+Global fonts,Family,Source,Fallback
+Primary,Plus Jakarta Sans,GOOGLE,sans-serif
+Secondary,Plus Jakarta Sans,GOOGLE,sans-serif
+
+Theme colors,Hex,CSS variable,Setting
+Primary,#55A63A,--color-primary,Global colors → Primary
+Text,#54565A,--color-text,Global colors → Text
+Secondary,#1073C0,--color-secondary,Global colors → Secondary
+White,#FFFFFF,--color-white,Global colors → White
+Page background,#FFFEFB,--color-page-bg,Global colors → Page background
+Heading,#55A63A,--color-heading,Global colors → Heading
+Dark,#1D7EA8,--color-dark,Global colors → Dark
+Secondary tint (light),#F4F9F1,--color-secondary-tint-light,Global colors → Secondary tint (light)
+Secondary tint,#D9D8D6,--color-secondary-tint,Global colors → Secondary tint
+Accent tint,#D5F291,--color-accent-tint,Global colors → Accent tint
+Primary tint,#A9E695,--color-primary-tint,Global colors → Primary tint
+Muted,#8F9397,--color-muted,Global colors → Muted
+Accent,#27AAE1,--color-accent,Global colors → Accent
+Primary dark,#377D1F,--color-primary-dark,Global colors → Primary dark
+Highlight,#F47821,--color-highlight,Global colors → Highlight
+Border,#D9D8D6,--color-border,Global colors → Border
+
+Button styling,Background,Text,Border,Radius,Padding desktop (T/R/B/L),Padding mobile ≤767.98,Hover background,Hover text,Hover border,Font / size / weight,Class
+Primary button,#55A63A,#FFFFFF,2px solid #55A63A,90px,12 / 20 / 14 / 20px,12 / 20 / 14 / 20px,#FFFFFF,#55A63A,2px solid #55A63A,Plus Jakarta Sans / 16px / 700,.btn-primary
+Secondary button,#1073C0,#FFFFFF,2px solid #1073C0,90px,12 / 20 / 14 / 20px,12 / 20 / 14 / 20px,#FFFFFF,#1073C0,2px solid #1073C0,Plus Jakarta Sans / 16px / 700,.btn-secondary
+White button,#FFFFFF,#54565A,2px solid #FFFFFF,90px,12 / 20 / 14 / 20px,12 / 20 / 14 / 20px,#FFFFFF @ 0%,#FFFFFF,2px solid #FFFFFF,Plus Jakarta Sans / 16px / 700,.btn-white
+Accent button,#FFFFFF,#55A63A,2px solid #FFFFFF,90px,12 / 20 / 14 / 20px,12 / 20 / 14 / 20px,#D5F291,#54565A,2px solid #D5F291,Plus Jakarta Sans / 16px / 700,.btn-accent
+Primary outline button,#FFFFFF,#55A63A,2px solid #55A63A,90px,12 / 20 / 14 / 20px,12 / 20 / 14 / 20px,#55A63A,#FFFFFF,2px solid #55A63A,Plus Jakarta Sans / 16px / 700,.btn-primary-outline
+Secondary outline button,#FFFFFF,#1073C0,2px solid #1073C0,90px,12 / 20 / 14 / 20px,12 / 20 / 14 / 20px,#1073C0,#FFFFFF,2px solid #1073C0,Plus Jakarta Sans / 16px / 700,.btn-secondary-outline
+White outline button,#FFFFFF @ 0%,#FFFFFF,2px solid #FFFFFF,90px,12 / 20 / 14 / 20px,12 / 20 / 14 / 20px,#FFFFFF,#54565A,2px solid #FFFFFF,Plus Jakarta Sans / 16px / 700,.btn-white-outline
+Button gap,24px
+
+Container & spacing,Value,,,Notes
+Maximum content width,1440px,,,Narrow container = 65% of this
+Gutter (left & right),Desktop: 24px,Laptop ≤1366.98: 24px,Laptop ≤1200.98: 24px,Tablet ≤991.98: 24px,Mobile ≤767.98: 24px
+Section padding small,Desktop & ≤1366.98: 24px,≤1200.98: 20px,≤991.98: 20px,≤767.98: 16px
+Section padding medium,Desktop & ≤1366.98: 36px,≤1200.98: 32px,≤991.98: 32px,≤767.98: 28px
+Section padding large,Desktop & ≤1366.98: 72px,≤1200.98: 56px,≤991.98: 48px,≤767.98: 40px
+Eyebrow to heading,16px
+Heading to content,32px
+Content to buttons,48px
+Paragraph spacing,24px
+Grid gap,32px
+Card radius,8px
+Image radius,8px
+Vertical spacing (dnd sections),0px
+
+Website header,Value,Setting path
+Main menu → Menu links → Link color,#FFFFFF,header.menu.text.color
+Main menu → Drop-down menus → Links → Link color,#FFFFFF,header.menu.drop_downs.text.color
+Main menu → Drop-down menus → Link hover → Hover text color,#FFFFFF,header.menu.drop_downs.hover_text.color
+Main menu → Drop-down menus → Link hover background → Hover background color,#27AAE1,header.menu.drop_downs.hover_background.color
+Main menu → Drop-down menus → Panel background → Background color,#1D7EA8,header.menu.drop_downs.background.color
+Main menu → Drop-down menus → Panel border → Border,1px solid #1D7EA8,header.menu.drop_downs.border.border
+Header background → Background color,#FFFEFB,header.background.color
+
+Website footer,Value,Setting path
+Text → Color,#FFFFFF,footer.text.color
+Links → Link color,#FFFFFF,footer.links.color
+Link hover → Color,#D5F291,footer.link_hover.color
+Description → Description color,#FFFFFF,footer.description.color
+Copyright → Copyright color,#FFFFFF,footer.copyright.color
+Background → Color,#1D7EA8,footer.background.color
+
+Forms,Value,Setting path
+Labels → Text → Color,#54565A,forms.labels.text.color
+Help text → Text → Color,#54565A,forms.help_text.text.color
+Fields → Text → Color,#54565A,forms.fields.text.color
+Fields → Placeholder → Color,#B1B1B1,forms.fields.placeholder.color
+Fields → Background → Color,#FFFFFF,forms.fields.background.color
+Fields → Border → Border,2px solid #55A63A,forms.fields.border.border
+
+Tables,Value,Setting path
+Header row → Text → Text color,#55A63A,tables.header_row.text.color
+Header row → Background → Background color,#D9D8D6,tables.header_row.background.color
+Text → Text color,#54565A,tables.text.color
+Border → Border color,#D9D8D6,tables.border.color
+Striped rows → Stripe color,#F4F9F1,tables.striped.color
+
+Breakpoints,Max width,Use
+Large laptop,1366.98px
+Laptop,1200.98px
+"Tablet (mobile menu, columns stack)",991.98px
+Mobile,767.98px
+Small mobile (fine-tune only),575.98px
+Minimum supported width,360px
+
+Important notes for pre-launch
+Remove any noindex / nofollow robots meta tag before going live.
+Delete all dummy and QA pages before going live.
+Add meta titles and descriptions (content from the client).
+Verify every URL; external links need client approval and their target confirmed.
+Ask the client whether a cookie banner (e.g. OneTrust) is needed; add their script if so.
+Link every header and footer item.
+Replace all dummy text (e.g. FAQ) with client content.
+
+Comments
+"Desktop sizes = Figma. Figma has no responsive type scale (mobile frames reuse desktop sizes), so smaller screens use a step-down scale (see Typography rows). Contrast kept as Figma: white on green button 3.0:1, green text 3.0:1, white nav text on #27AAE1 2.65:1 (WCAG AA needs 4.5:1). Header/footer gradients come with the module work."
