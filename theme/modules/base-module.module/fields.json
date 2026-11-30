@@ -851,7 +851,7 @@
                 "Right"
               ]
             ],
-            "default": "left",
+            "default": "center",
             "visibility_rules": "ADVANCED",
             "advanced_visibility": {
               "boolean_operator": "AND",

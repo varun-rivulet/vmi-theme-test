@@ -16,7 +16,7 @@
 .case-study-selector .case-study-selector-filter label{display:block;margin-bottom:var(--form-label-gap);font-weight:var(--fw-medium);color:var(--form-label-color)}
 .case-study-selector .case-study-selector-select select{width:100%;padding:var(--form-pad);padding-right:calc(var(--grid-gap) + var(--space-paragraph));font-family:var(--body-font);font-synthesis:var(--body-synth);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--form-input-text);background-color:var(--form-input-bg);border:var(--form-border-width) var(--form-border-style) var(--color-secondary);border-radius:var(--form-radius);appearance:none;cursor:pointer}
 .case-study-selector .case-study-selector-select select:focus-visible{outline:var(--focus-width) solid var(--scheme-link);outline-offset:var(--focus-offset)}
-.case-study-selector .case-study-selector-select svg{position:absolute;top:50%;right:var(--space-eyebrow-heading);transform:translateY(-50%);color:var(--form-input-text)}
+.case-study-selector .case-study-selector-select svg{position:absolute;top:50%;right:var(--space-xs);transform:translateY(-50%);color:var(--form-input-text)}
 .case-study-selector .case-study-selector-status:not(:empty){margin-top:var(--space-paragraph)}
 .case-study-selector .case-study-selector-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--grid-gap) + var(--space-paragraph));margin-top:var(--space-content-button)}
 .case-study-selector .case-study-selector-listing-head + .case-study-selector-cards{margin-top:var(--space-content-button)}
@@ -27,7 +27,7 @@
 .case-study-selector .case-study-selector-card[hidden]{display:none}
 .case-study-selector .case-study-selector-card-media img{display:block;width:100%;aspect-ratio:444 / 341;object-fit:cover;border-bottom:calc(var(--line-width) * 4) solid color-mix(in srgb,var(--color-accent) 50%,var(--color-white))}
 .case-study-selector .case-study-selector-card-body{padding:var(--space-paragraph)}
-.case-study-selector .case-study-selector-card-title h4{margin:0 0 var(--space-eyebrow-heading);color:var(--card-title)}
+.case-study-selector .case-study-selector-card-title h4{margin:0 0 var(--space-xs);color:var(--card-title)}
 .case-study-selector .case-study-selector-card-summary{margin-bottom:var(--space-heading-content)}
 .case-study-selector .case-study-selector-card-summary p{color:var(--card-text)}
 .case-study-selector .case-study-selector-card-button{margin-top:auto}

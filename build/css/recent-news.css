@@ -18,9 +18,9 @@
 .recent-news .recent-news-card-media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .recent-news .recent-news-card-body{display:flex;flex-direction:column;padding:var(--space-paragraph);text-align:left;background-image:radial-gradient(circle at 125% 50%,transparent 0 38%,color-mix(in srgb,var(--color-white) 6%,transparent) 38% 52%,color-mix(in srgb,var(--color-white) 10%,transparent) 52% 66%,transparent 66%)}
 .recent-news .recent-news-card-date{margin:0 0 calc(var(--space-paragraph) / 2);font-size:var(--eyebrow-size);font-weight:var(--fw-medium)}
-.recent-news .recent-news-card-title h4{margin:0 0 var(--space-eyebrow-heading);font-size:var(--fs-h4);color:var(--h4-color)}
+.recent-news .recent-news-card-title h4{margin:0 0 var(--space-xs);font-size:var(--fs-h4);color:var(--h4-color)}
 .recent-news .recent-news-card-text{margin:0;color:inherit}
-.recent-news .recent-news-card-button{display:flex;justify-content:flex-end;margin-top:auto;padding-top:var(--space-eyebrow-heading)}
+.recent-news .recent-news-card-button{display:flex;justify-content:flex-end;margin-top:auto;padding-top:var(--space-xs)}
 .recent-news .recent-news-empty{margin:0;padding:var(--grid-gap);text-align:center;border:var(--line-width) dashed var(--color-border);border-radius:var(--card-radius)}
 @media (max-width:991.98px){.recent-news .recent-news-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"intro" "list" "buttons"}.recent-news .recent-news-intro{margin-bottom:var(--space-content-button)}.recent-news .recent-news-buttons{justify-content:center}}
 @media (max-width:767.98px){.recent-news .recent-news-card{grid-template-columns:minmax(0,1fr);min-height:0}.recent-news .recent-news-card-media{aspect-ratio:3 / 2;border-right:0;border-bottom:calc(var(--line-width) * 4) solid var(--color-accent-tint)}.recent-news .recent-news-card-body{padding:var(--grid-gap) var(--space-paragraph);background-image:radial-gradient(circle at 120% 30%,transparent 0 45%,color-mix(in srgb,var(--color-white) 6%,transparent) 45% 62%,color-mix(in srgb,var(--color-white) 10%,transparent) 62% 80%,transparent 80%)}}

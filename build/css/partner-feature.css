@@ -10,9 +10,9 @@
 .partner-feature .partner-feature-filter label{display:block;margin-bottom:var(--form-label-gap);font-weight:var(--h6-weight);color:var(--form-label-color)}
 .partner-feature .partner-feature-select select{width:100%;padding:var(--form-pad);padding-right:calc(var(--grid-gap) + var(--space-paragraph));font-family:var(--body-font);font-synthesis:var(--body-synth);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--form-input-text);background-color:var(--form-input-bg);border:calc(var(--line-width) * 2) var(--form-border-style) var(--color-primary);border-radius:var(--form-radius);appearance:none;cursor:pointer}
 .partner-feature .partner-feature-select select:focus-visible{outline:var(--focus-width) solid var(--scheme-link);outline-offset:var(--focus-offset)}
-.partner-feature .partner-feature-select svg{position:absolute;top:50%;right:var(--space-eyebrow-heading);transform:translateY(-50%);color:var(--form-input-text)}
+.partner-feature .partner-feature-select svg{position:absolute;top:50%;right:var(--space-xs);transform:translateY(-50%);color:var(--form-input-text)}
 .partner-feature .partner-feature-status:not(:empty){margin-top:var(--space-paragraph)}
-.partner-feature .partner-feature-logos{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:calc(var(--space-paragraph) + var(--space-eyebrow-heading))}
+.partner-feature .partner-feature-logos{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:calc(var(--space-paragraph) + var(--space-xs))}
 .partner-feature .partner-feature-filter + .partner-feature-status + .partner-feature-logos{margin-top:var(--grid-gap)}
 .partner-feature .partner-feature-status:not(:empty) + .partner-feature-logos{margin-top:var(--space-paragraph)}
 .partner-feature .partner-feature-logo{width:100%;max-width:145px;aspect-ratio:1;margin-inline:auto;padding:0;overflow:hidden;font-family:var(--h5-font);font-synthesis:var(--h5-synth);font-size:var(--fs-lg);font-weight:var(--h5-weight);line-height:var(--lh-sm);text-align:center;color:var(--color-text);background-color:var(--logo-bg);border:calc(var(--line-width) * 3) solid transparent;border-radius:50%;cursor:pointer;transition:border-color var(--transition)}

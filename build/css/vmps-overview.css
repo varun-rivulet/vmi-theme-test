@@ -13,7 +13,7 @@
 .vmps-overview .columns-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vmps-overview .columns-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .vmps-overview .columns-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.vmps-overview .vmps-overview-feature-icon{margin-bottom:calc(var(--space-paragraph) + var(--space-eyebrow-heading))}
+.vmps-overview .vmps-overview-feature-icon{margin-bottom:calc(var(--space-paragraph) + var(--space-xs))}
 .vmps-overview .vmps-overview-feature-icon img{display:block;width:125px;height:125px;object-fit:contain}
 .vmps-overview .vmps-overview-feature-title h3{margin:0 0 var(--space-paragraph);font-size:var(--fs-h5);color:var(--color-primary)}
 .vmps-overview .section-buttons{margin-top:var(--space-content-button)}

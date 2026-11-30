@@ -141,7 +141,7 @@
             "Text link"
           ]
         ],
-        "default": "white",
+        "default": "accent",
         "help_text": "Cards whose text is Dark (Style > Post cards)."
       },
       {
