@@ -1,0 +1,127 @@
+{# Team #}
+{% set s = module.style %}
+{% set bg = s.background %}
+{% set sp = s.spacing %}
+{% set ca = s.content_align %}
+{% set cards = s.cards %}
+{% set adv = module.advanced %}
+{% set colors = theme.global_colors %}
+{% set people = [] %}
+{% for item in module.people %}{% if (item.person_name or "")|trim %}{% do people.append(item) %}{% endif %}{% endfor %}
+{% set has_eyebrow = (module.eyebrow or "")|trim %}
+{% set has_heading = module.heading and (module.heading or "")|striptags|trim %}
+{% set has_description = module.description and (module.description or "")|striptags|trim %}
+{% set has_bg_color = bg.type == "color" %}
+{% set has_bg_image = bg.type == "image" and bg.image.src %}
+{% set has_bg_gradient = bg.type == "gradient" %}
+{% set container_max = theme.spacing.maximum_content_width or 1320 %}
+{% set width_value = ca.width or 860 %}
+{% set content_width = (width_value if width_value < container_max else container_max) if ca.custom_width else 0 %}
+{% set section_id = (adv.section_id or "")|trim|lower|regex_replace("[^a-z0-9 -]", "")|regex_replace("[ -]+", "-")|regex_replace("^-+|-+$", "") %}
+{% set uid = "team-" ~ (name or "module")|lower|regex_replace("[^a-z0-9]+", "-") %}
+
+{% set bg_hex = "" %}
+{% if has_bg_color %}
+  {% set bg_hex = bg.color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.color.opacity if bg.color.color and bg.color.opacity is number else 100) / 100 %}
+{% elif has_bg_image %}
+  {% set bg_hex = bg.overlay_color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.overlay_color.opacity if bg.overlay_color.opacity is number else 50) / 100 %}
+{% endif %}
+{% if bg_hex %}
+  {% set bg_rgb = bg_hex|convert_rgb|replace(" ", "")|split(",") %}
+  {% set bg_css = bg_hex if bg_alpha >= 1 else "rgba(" ~ (bg_rgb|join(",")) ~ "," ~ bg_alpha ~ ")" %}
+{% elif has_bg_gradient %}
+  {% set grad_start = bg.gradient_start.color or colors.secondary.color %}
+  {% set grad_end = bg.gradient_end.color or colors.dark.color %}
+{% endif %}
+
+{% if adv.show_section and (people or has_heading) %}
+  {% set classes = ["team", "text-align-" ~ ca.text_align_desktop] %}
+  {% if ca.text_align_mobile != "inherit" %}{% do classes.append("text-align-mobile-" ~ ca.text_align_mobile) %}{% endif %}
+  {% set pad_preset = sp.preset if sp.preset in ["s", "m", "l"] else "m" %}
+  {% if not sp.change_spacing %}{% do classes.append("section-pt-" ~ pad_preset) %}{% do classes.append("section-pb-" ~ pad_preset) %}{% endif %}
+  {% if has_bg_image %}{% do classes.append("has-bg-image") %}{% do classes.append("bg-position-" ~ (bg.position or "center")) %}{% endif %}
+  {% if adv.hide_desktop %}{% do classes.append("hide-desktop") %}{% endif %}
+  {% if adv.hide_tablet %}{% do classes.append("hide-tablet") %}{% endif %}
+  {% if adv.hide_mobile %}{% do classes.append("hide-mobile") %}{% endif %}
+  {% if (adv.custom_class or "")|trim %}{% do classes.append((adv.custom_class or "")|trim|escape_attr) %}{% endif %}
+
+  {% require_css %}
+  <style>
+  {% scope_css %}
+  .team{--team-start:{{ cards.start.color or colors.accent.color }};--team-end:{{ cards.end.color or colors.dark.color }}}
+  {% for row in [["desktop", ""], ["laptop", "1200.98"], ["tablet", "991.98"], ["mobile", "767.98"]] %}
+    {% set tier = row[0] %}
+    {% set decl = [] %}
+    {% if sp.change_spacing %}
+      {% set pad = sp[tier].padding %}
+      {% for side in ["top", "right", "bottom", "left"] %}{% if pad[side].value is number %}{% do decl.append("padding-" ~ side ~ ":" ~ pad[side].value ~ (pad[side].units or "px")) %}{% endif %}{% endfor %}
+    {% endif %}
+    {% if tier == "desktop" and has_bg_color %}{% do decl.append("background-color:" ~ bg_css) %}{% endif %}
+    {% if tier == "desktop" and has_bg_image %}{% do decl.append('background-image:url("' ~ resize_image_url(bg.image.src, 1920) ~ '")') %}{% do decl.append("background-color:" ~ bg_hex) %}{% do decl.append("--overlay-color:" ~ bg_hex) %}{% do decl.append("--overlay-opacity:" ~ bg_alpha) %}{% endif %}
+    {% if tier == "desktop" and has_bg_gradient %}{% do decl.append("background-color:" ~ grad_end) %}{% do decl.append("background-image:linear-gradient(to " ~ (bg.gradient_direction or "right")|replace("-", " ") ~ "," ~ grad_start ~ "," ~ grad_end ~ ")") %}{% endif %}
+    {% if decl %}{% if row[1] %}@media (max-width:{{ row[1] }}px){.team{ {{- decl|join(";") -}} }}{% else %}.team{ {{- decl|join(";") -}} }{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if content_width %}.team .section-content{max-width:{{ content_width }}px}{% endif %}
+  {% end_scope_css %}
+  </style>
+  {% end_require_css %}
+
+  <section{% if section_id %} id="{{ section_id }}"{% endif %} class="{{ classes|join(' ') }}" data-team>
+    <div class="container">
+      {% if has_eyebrow or has_heading or has_description %}
+        <div class="section-content team-header{% if content_width %} content-align-{{ ca.block_position or 'center' }}{% endif %}">
+          {% if has_eyebrow %}<div class="section-eyebrow"><p>{{ module.eyebrow|escape_html }}</p></div>{% endif %}
+          {% if has_heading %}<div class="section-title">{{ module.heading }}</div>{% endif %}
+          {% if has_description %}<div class="section-description">{{ module.description }}</div>{% endif %}
+        </div>
+      {% endif %}
+      {% if people %}
+        <div class="team-grid team-cols-{{ cards.columns if cards.columns in ['3', '4'] else '4' }}">
+          {% for item in people %}
+            {% set person_name = (item.person_name or "")|trim %}
+            {% set has_bio = item.bio and (item.bio or "")|striptags|trim %}
+            {% set bio_id = uid ~ "-bio-" ~ loop.index %}
+            {% set href = item.link.url.href or "" %}
+            {% set rel = [] %}
+            {% if item.link.open_in_new_tab %}{% do rel.append("noopener") %}{% do rel.append("noreferrer") %}{% endif %}
+            {% if item.link.no_follow %}{% do rel.append("nofollow") %}{% endif %}
+            {% if item.link.sponsored %}{% do rel.append("sponsored") %}{% endif %}
+            {% if item.link.user_generated_content %}{% do rel.append("ugc") %}{% endif %}
+            <article class="team-card" data-team-card>
+              <div class="team-card-media">
+                {% if item.photo.src %}<img src="{{ resize_image_url(item.photo.src, 640) }}" alt="{{ item.photo.alt|escape_attr }}"{% if item.photo.width and item.photo.height %} width="{{ item.photo.width }}" height="{{ item.photo.height }}"{% endif %} loading="lazy">{% endif %}
+              </div>
+              <div class="team-card-body">
+                <div class="team-card-name"><h3>{{ person_name|escape_html }}</h3></div>
+                {% if (item.job_title or "")|trim %}<p class="team-card-title">{{ item.job_title|escape_html }}</p>{% endif %}
+                {% if (item.short_bio or "")|trim %}<p class="team-card-text">{{ item.short_bio|escape_html }}</p>{% endif %}
+              </div>
+              {% if has_bio %}
+                <button type="button" class="team-toggle team-card-toggle" aria-expanded="false" aria-controls="{{ bio_id }}" data-team-open><span class="visually-hidden">Read bio of {{ person_name|escape_html }}</span><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17.5" stroke="currentColor" stroke-width="2.5"/><path d="M20 12v16M12 20h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+              {% endif %}
+            </article>
+            {% if has_bio %}
+              <div class="team-bio" id="{{ bio_id }}" hidden data-team-bio>
+                <div class="team-bio-media">
+                  {% if item.photo.src %}<img src="{{ resize_image_url(item.photo.src, 1200) }}" alt="{{ item.photo.alt|escape_attr }}"{% if item.photo.width and item.photo.height %} width="{{ item.photo.width }}" height="{{ item.photo.height }}"{% endif %} loading="lazy">{% endif %}
+                </div>
+                <div class="team-bio-body">
+                  <div class="team-bio-name"><h3>{{ person_name|escape_html }}</h3></div>
+                  {% if (item.job_title or "")|trim %}<p class="team-bio-title">{{ item.job_title|escape_html }}</p>{% endif %}
+                  <div class="team-bio-text">{{ item.bio }}</div>
+                  {% if (item.link_text or "")|trim and (href or is_in_editor) %}
+                    <a class="text-link has-arrow team-bio-link"{% if href %} href="{{ href|escape_attr }}"{% endif %}{% if item.link.open_in_new_tab %} target="_blank"{% endif %}{% if rel %} rel="{{ rel|join(' ') }}"{% endif %}>{{ item.link_text|escape_html }}<svg class="btn-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                  {% endif %}
+                </div>
+                <button type="button" class="team-toggle team-bio-close" aria-expanded="true" aria-controls="{{ bio_id }}" data-team-close><span class="visually-hidden">Close bio of {{ person_name|escape_html }}</span><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17.5" stroke="currentColor" stroke-width="2.5"/><path d="M12 20h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}

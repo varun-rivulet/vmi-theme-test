@@ -1,0 +1,113 @@
+{# Consultation promo #}
+{% set s = module.style %}
+{% set bg = s.background %}
+{% set sp = s.spacing %}
+{% set ca = s.content_align %}
+{% set cd = s.card %}
+{% set bx = s.box %}
+{% set adv = module.advanced %}
+{% set img = module.image %}
+{% set colors = theme.global_colors %}
+{% set valid_buttons = [] %}
+{% for item in module.buttons %}{% if (item.text or "")|trim and (item.link.url.href or is_in_editor) %}{% do valid_buttons.append(item) %}{% endif %}{% endfor %}
+{% set has_eyebrow = (module.eyebrow or "")|trim %}
+{% set has_heading = module.heading and (module.heading or "")|striptags|trim %}
+{% set has_description = module.description and (module.description or "")|striptags|trim %}
+{% set has_image = img.src %}
+{% set has_bg_color = bg.type == "color" %}
+{% set has_bg_image = bg.type == "image" and bg.image.src %}
+{% set has_bg_gradient = bg.type == "gradient" %}
+{% set container_max = theme.spacing.maximum_content_width or 1320 %}
+{% set width_value = ca.width or 540 %}
+{% set content_width = (width_value if width_value < container_max else container_max) if ca.custom_width else 0 %}
+{% set section_id = (adv.section_id or "")|trim|lower|regex_replace("[^a-z0-9 -]", "")|regex_replace("[ -]+", "-")|regex_replace("^-+|-+$", "") %}
+{% set overlay_hex = bx.overlay_color.color or colors.dark.color %}
+{% set overlay_alpha = (bx.overlay_color.opacity if bx.overlay_color.color and bx.overlay_color.opacity is number else 100) / 100 %}
+{% set min_h = bx.min_height if bx.min_height is number else 685 %}
+{% set min_h_mobile = bx.min_height_mobile if bx.min_height_mobile is number else 560 %}
+
+{% set bg_hex = "" %}
+{% if has_bg_color %}
+  {% set bg_hex = bg.color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.color.opacity if bg.color.color and bg.color.opacity is number else 100) / 100 %}
+{% elif has_bg_image %}
+  {% set bg_hex = bg.overlay_color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.overlay_color.opacity if bg.overlay_color.opacity is number else 50) / 100 %}
+{% endif %}
+{% if bg_hex %}
+  {% set bg_rgb = bg_hex|convert_rgb|replace(" ", "")|split(",") %}
+  {% set bg_css = bg_hex if bg_alpha >= 1 else "rgba(" ~ (bg_rgb|join(",")) ~ "," ~ bg_alpha ~ ")" %}
+{% elif has_bg_gradient %}
+  {% set grad_start = bg.gradient_start.color or colors.secondary.color %}
+  {% set grad_end = bg.gradient_end.color or colors.dark.color %}
+{% endif %}
+
+{% if adv.show_section and (has_eyebrow or has_heading or has_description or has_image or valid_buttons) %}
+  {% set classes = ["consultation-promo", "text-align-" ~ ca.text_align_desktop] %}
+  {% if ca.text_align_mobile != "inherit" %}{% do classes.append("text-align-mobile-" ~ ca.text_align_mobile) %}{% endif %}
+  {% set pad_preset = sp.preset if sp.preset in ["s", "m", "l"] else "m" %}
+  {% if not sp.change_spacing %}{% do classes.append("section-pt-" ~ pad_preset) %}{% do classes.append("section-pb-" ~ pad_preset) %}{% endif %}
+  {% if has_bg_image %}{% do classes.append("has-bg-image") %}{% do classes.append("bg-position-" ~ (bg.position or "center")) %}{% endif %}
+  {% if adv.hide_desktop %}{% do classes.append("hide-desktop") %}{% endif %}
+  {% if adv.hide_tablet %}{% do classes.append("hide-tablet") %}{% endif %}
+  {% if adv.hide_mobile %}{% do classes.append("hide-mobile") %}{% endif %}
+  {% if (adv.custom_class or "")|trim %}{% do classes.append((adv.custom_class or "")|trim|escape_attr) %}{% endif %}
+
+  {% require_css %}
+  <style>
+  {% scope_css %}
+  {% for row in [["desktop", ""], ["laptop", "1200.98"], ["tablet", "991.98"], ["mobile", "767.98"]] %}
+    {% set tier = row[0] %}
+    {% set decl = [] %}
+    {% if sp.change_spacing %}
+      {% set pad = sp[tier].padding %}
+      {% for side in ["top", "right", "bottom", "left"] %}{% if pad[side].value is number %}{% do decl.append("padding-" ~ side ~ ":" ~ pad[side].value ~ (pad[side].units or "px")) %}{% endif %}{% endfor %}
+    {% endif %}
+    {% if tier == "desktop" %}{% do decl.append("--promo-overlay:" ~ overlay_hex) %}{% do decl.append("--promo-overlay-opacity:" ~ overlay_alpha) %}{% do decl.append("--promo-min-height:" ~ min_h ~ "px") %}{% endif %}
+    {% if tier == "mobile" %}{% do decl.append("--promo-min-height:" ~ min_h_mobile ~ "px") %}{% endif %}
+    {% if tier == "desktop" and has_bg_color %}{% do decl.append("background-color:" ~ bg_css) %}{% endif %}
+    {% if tier == "desktop" and has_bg_image %}{% do decl.append('background-image:url("' ~ resize_image_url(bg.image.src, 1920) ~ '")') %}{% do decl.append("background-color:" ~ bg_hex) %}{% do decl.append("--overlay-color:" ~ bg_hex) %}{% do decl.append("--overlay-opacity:" ~ bg_alpha) %}{% endif %}
+    {% if tier == "desktop" and has_bg_gradient %}{% do decl.append("background-color:" ~ grad_end) %}{% do decl.append("background-image:linear-gradient(to " ~ (bg.gradient_direction or "right")|replace("-", " ") ~ "," ~ grad_start ~ "," ~ grad_end ~ ")") %}{% endif %}
+    {% if decl %}{% if row[1] %}@media (max-width:{{ row[1] }}px){.consultation-promo{ {{- decl|join(";") -}} }}{% else %}.consultation-promo{ {{- decl|join(";") -}} }{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if content_width %}.consultation-promo .consultation-promo-content{max-width:{{ content_width }}px}{% endif %}
+  {% end_scope_css %}
+  </style>
+  {% end_require_css %}
+
+  <section{% if section_id %} id="{{ section_id }}"{% endif %} class="{{ classes|join(' ') }}">
+    <div class="container">
+      <div class="consultation-promo-box{% if has_image %} has-image{% endif %}">
+        {% if has_image %}
+          <div class="consultation-promo-media">
+            {% set img_max = container_max * 2 %}
+            {% set img_big = img.width and img.width > img_max %}
+            <img src="{{ resize_image_url(img.src, img_max) if img_big else img.src }}" alt="{{ (img.alt or '')|escape_attr }}"{% if img.width %} width="{{ img_max if img_big else img.width }}"{% endif %}{% if img.height and img.width %} height="{{ (img.height * img_max / img.width)|round|int if img_big else img.height }}"{% endif %} loading="lazy">
+          </div>
+        {% endif %}
+        <div class="section-content consultation-promo-content{% if content_width %} content-align-{{ ca.block_position or 'left' }}{% endif %}{% if cd.divider and has_heading %} has-divider{% endif %}">
+          {% if has_eyebrow %}<div class="section-eyebrow"><p>{{ module.eyebrow|escape_html }}</p></div>{% endif %}
+          {% if has_heading %}<div class="section-title">{{ module.heading }}</div>{% endif %}
+          {% if has_description %}<div class="section-description">{{ module.description }}</div>{% endif %}
+          {% if valid_buttons %}
+            <div class="section-buttons btn-group flex flex-wrap items-center buttons-align-{{ cd.buttons_align or 'left' }}">
+              {% for item in valid_buttons %}
+                {% set url = item.link.url %}
+                {% set href = url.href or "" %}
+                {% if href and url.type == "EMAIL_ADDRESS" and "mailto:" not in href %}{% set href = "mailto:" ~ href %}{% endif %}
+                {% if href and url.type in ["PHONE", "PHONE_NUMBER"] and "tel:" not in href %}{% set href = "tel:" ~ href %}{% endif %}
+                {% set rel = [] %}
+                {% if item.link.open_in_new_tab %}{% do rel.append("noopener") %}{% do rel.append("noreferrer") %}{% endif %}
+                {% if item.link.no_follow %}{% do rel.append("nofollow") %}{% endif %}
+                {% if item.link.sponsored %}{% do rel.append("sponsored") %}{% endif %}
+                {% if item.link.user_generated_content %}{% do rel.append("ugc") %}{% endif %}
+                <a class="{{ 'text-link' if item.style == 'text-link' else 'btn btn-' ~ item.style }}{% if item.arrow %} has-arrow{% endif %}"{% if href %} href="{{ href|escape_attr }}"{% endif %}{% if item.link.open_in_new_tab %} target="_blank"{% endif %}{% if rel %} rel="{{ rel|join(' ') }}"{% endif %}>{{ item.text|escape_html }}{% if item.arrow %}<svg class="btn-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}</a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}

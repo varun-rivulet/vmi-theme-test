@@ -1,0 +1,8 @@
+# Consultation Promo (consultation-promo)
+- Fields: eyebrow (empty default), heading (default H3: Figma 40px = H3 size), description (rendered at Body LG 20px), background image (default consultation-hand-writing-on-whiteboard.webp, decorative alt ""), buttons (default "Schedule Your Consultation", style Accent = white button with Primary text, arrow on), Advanced; Style: Background (section, behind the box), Spacing (M), Content align (custom width 540), Divider and buttons, Promo box (overlay color: inherits Dark; minimum height 685px desktop / 560px mobile).
+- Box: rounded (calc(--card-radius * 2) = 16px) inside the container, image covers it, overlay runs Dark → transparent left to right; text colors fixed inside the box like the Base Module blue card: headings Accent tint, text/eyebrow/links white.
+- Mobile (≤767.98): full-bleed box (no container gutter, no radius), uniform overlay at 82% (white text contrast), text padding = gutter.
+- Contrast: overlay kept near full strength (92%) to 42% of the box, where the text column ends, then fades; Figma fades earlier and its white body text would be about 2–3:1 over the light photo.
+- Deviations: Figma text inset 43px → calc(grid gap + paragraph/2) = 44px. Mobile Figma frame keeps 685px height; default mobile min-height 560 (text sets the real height). The overlay is an approximation of the Figma gradient (exact stops not readable via the MCP).
+- Open question: heading level H3 vs H2 (H2 renders 48px).
+- Figma check (2026-11-30): heading → description 24px (was 32), description → button 40px (was 48), text width 540 (Figma ~530; was 600). Figma mobile frame is unfinished (1440 wide); mobile heading is 40px there, the theme's H3 mobile size is smaller (theme setting, not changed).

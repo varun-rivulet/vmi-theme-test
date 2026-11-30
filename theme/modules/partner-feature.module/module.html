@@ -1,0 +1,159 @@
+{# Partner feature #}
+{% set s = module.style %}
+{% set bg = s.background %}
+{% set sp = s.spacing %}
+{% set ca = s.content_align %}
+{% set lg = s.logos %}
+{% set adv = module.advanced %}
+{% set img = module.image %}
+{% set colors = theme.global_colors %}
+{% set uid = "partner-" ~ (name or "module")|string|regex_replace("[^A-Za-z0-9_-]", "") %}
+{% set valid_partners = [] %}
+{% set region_keys = [] %}
+{% set region_labels = [] %}
+{% for p in module.partners %}
+  {% if (p.partner_name or "")|trim or p.logo.src %}
+    {% do valid_partners.append(p) %}
+    {% set r = (p.region or "")|trim %}
+    {% if r and r|lower not in region_keys %}{% do region_keys.append(r|lower) %}{% do region_labels.append(r) %}{% endif %}
+  {% endif %}
+{% endfor %}
+{% set has_eyebrow = (module.eyebrow or "")|trim %}
+{% set has_heading = module.heading and (module.heading or "")|striptags|trim %}
+{% set has_description = module.description and ((module.description or "")|striptags|trim or "<img" in module.description or "<iframe" in module.description) %}
+{% set has_intro_text = has_eyebrow or has_heading or has_description %}
+{% set has_image = img.src %}
+{% set has_list_title = (module.list_title or "")|trim %}
+{% set show_filter = module.show_filter and region_keys|length > 1 %}
+{% set has_bg_color = bg.type == "color" %}
+{% set has_bg_image = bg.type == "image" and bg.image.src %}
+{% set has_bg_gradient = bg.type == "gradient" %}
+{% set section_id = (adv.section_id or "")|trim|lower|regex_replace("[^a-z0-9 -]", "")|regex_replace("[ -]+", "-")|regex_replace("^-+|-+$", "") %}
+
+{% set bg_hex = "" %}
+{% if has_bg_color %}
+  {% set bg_hex = bg.color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.color.opacity if bg.color.color and bg.color.opacity is number else 100) / 100 %}
+{% elif has_bg_image %}
+  {% set bg_hex = bg.overlay_color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.overlay_color.opacity if bg.overlay_color.opacity is number else 50) / 100 %}
+{% endif %}
+{% if bg_hex %}
+  {% set bg_rgb = bg_hex|convert_rgb|replace(" ", "")|split(",") %}
+  {% set bg_css = bg_hex if bg_alpha >= 1 else "rgba(" ~ (bg_rgb|join(",")) ~ "," ~ bg_alpha ~ ")" %}
+{% elif has_bg_gradient %}
+  {% set grad_start = bg.gradient_start.color or colors.secondary.color %}
+  {% set grad_end = bg.gradient_end.color or colors.dark.color %}
+{% endif %}
+{% set logo_hex = lg.logo_bg.color or colors.secondary_tint.color %}
+{% set logo_alpha = (lg.logo_bg.opacity if lg.logo_bg.color and lg.logo_bg.opacity is number else 100) / 100 %}
+{% set logo_css = logo_hex if logo_alpha >= 1 else "rgba(" ~ (logo_hex|convert_rgb|replace(" ", "")) ~ "," ~ logo_alpha ~ ")" %}
+
+{% if adv.show_section and (has_intro_text or has_image or valid_partners) %}
+  {% set classes = ["partner-feature", "text-align-" ~ (ca.text_align_desktop or "left")] %}
+  {% if ca.text_align_mobile and ca.text_align_mobile != "inherit" %}{% do classes.append("text-align-mobile-" ~ ca.text_align_mobile) %}{% endif %}
+  {% set pad_preset = sp.preset if sp.preset in ["s", "m", "l"] else "m" %}
+  {% if not sp.change_spacing %}{% do classes.append("section-pt-" ~ pad_preset) %}{% do classes.append("section-pb-" ~ pad_preset) %}{% endif %}
+  {% if has_bg_image %}{% do classes.append("has-bg-image") %}{% do classes.append("bg-position-" ~ (bg.position or "center")) %}{% endif %}
+  {% if adv.hide_desktop %}{% do classes.append("hide-desktop") %}{% endif %}
+  {% if adv.hide_tablet %}{% do classes.append("hide-tablet") %}{% endif %}
+  {% if adv.hide_mobile %}{% do classes.append("hide-mobile") %}{% endif %}
+  {% if (adv.custom_class or "")|trim %}{% do classes.append((adv.custom_class or "")|trim|escape_attr) %}{% endif %}
+
+  {% require_css %}
+  <style>
+  {% scope_css %}
+  .partner-feature{--logo-bg:{{ logo_css }}}
+  {% for row in [["desktop", ""], ["laptop", "1200.98"], ["tablet", "991.98"], ["mobile", "767.98"]] %}
+    {% set tier = row[0] %}
+    {% set decl = [] %}
+    {% if sp.change_spacing %}
+      {% set pad = sp[tier].padding %}
+      {% for side in ["top", "right", "bottom", "left"] %}{% if pad[side].value is number %}{% do decl.append("padding-" ~ side ~ ":" ~ pad[side].value ~ (pad[side].units or "px")) %}{% endif %}{% endfor %}
+    {% endif %}
+    {% if tier == "desktop" and has_bg_color %}{% do decl.append("background-color:" ~ bg_css) %}{% endif %}
+    {% if tier == "desktop" and has_bg_image %}{% do decl.append('background-image:url("' ~ resize_image_url(bg.image.src, 1920) ~ '")') %}{% do decl.append("background-color:" ~ bg_hex) %}{% do decl.append("--overlay-color:" ~ bg_hex) %}{% do decl.append("--overlay-opacity:" ~ bg_alpha) %}{% endif %}
+    {% if tier == "desktop" and has_bg_gradient %}{% do decl.append("background-color:" ~ grad_end) %}{% do decl.append("background-image:linear-gradient(to " ~ (bg.gradient_direction or "right")|replace("-", " ") ~ "," ~ grad_start ~ "," ~ grad_end ~ ")") %}{% endif %}
+    {% if decl %}{% if row[1] %}@media (max-width:{{ row[1] }}px){.partner-feature{ {{- decl|join(";") -}} }}{% else %}.partner-feature{ {{- decl|join(";") -}} }{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% end_scope_css %}
+  </style>
+  {% end_require_css %}
+
+  <section{% if section_id %} id="{{ section_id }}"{% endif %} class="{{ classes|join(' ') }}" data-partner-feature>
+    <div class="container">
+      {% if has_intro_text or has_image %}
+        <div class="partner-feature-intro{% if has_intro_text and has_image %} has-media{% endif %}">
+          {% if has_intro_text %}
+            <div class="section-content">
+              {% if has_eyebrow %}<div class="section-eyebrow"><p>{{ module.eyebrow|escape_html }}</p></div>{% endif %}
+              {% if has_heading %}<div class="section-title">{{ module.heading }}</div>{% endif %}
+              {% if has_description %}<div class="section-description">{{ module.description|regex_replace("<li((?: [^>]*)?)>([[:space:]]*)<(ul|ol)", "<li$1 data-list-only>$2<$3")|replace("<table", '<div class="table-scroll" tabindex="0"><table')|replace("</table>", "</table></div>") }}</div>{% endif %}
+            </div>
+          {% endif %}
+          {% if has_image %}
+            <div class="partner-feature-media">
+              {% set img_big = img.width and img.width > 1700 %}
+              <img src="{{ resize_image_url(img.src, 1700) if img_big else img.src }}" alt="{{ img.alt|escape_attr }}"{% if img.width %} width="{{ 1700 if img_big else img.width }}"{% endif %}{% if img.height %} height="{{ (img.height * 1700 / img.width)|round|int if img_big else img.height }}"{% endif %} loading="lazy">
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if valid_partners %}
+        <div class="partner-feature-partners">
+          {% if has_list_title %}<div class="partner-feature-list-title"><h3 id="{{ uid }}-title">{{ module.list_title|escape_html }}</h3></div>{% endif %}
+          {% if show_filter %}
+            <div class="partner-feature-filter">
+              <label for="{{ uid }}-region">{{ (module.filter_label or "Region")|escape_html }}</label>
+              <div class="partner-feature-select relative">
+                <select id="{{ uid }}-region" data-partner-filter>
+                  <option value="">{{ (module.filter_all or "All regions")|escape_html }}</option>
+                  {% for r in region_labels %}<option value="{{ region_keys[loop.index0]|escape_attr }}">{{ r|escape_html }}</option>{% endfor %}
+                </select>
+                <svg class="pointer-none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <div class="partner-feature-status" role="status" data-partner-status data-no-results="{{ (module.no_results or '')|escape_attr }}"></div>
+          {% endif %}
+          <div class="partner-feature-logos" role="tablist"{% if has_list_title %} aria-labelledby="{{ uid }}-title"{% else %} aria-label="Partners"{% endif %}>
+            {% for p in valid_partners %}
+              {% set pname = (p.partner_name or "")|trim %}
+              <button type="button" class="partner-feature-logo flex items-center justify-center{% if loop.first %} is-active{% endif %}" role="tab" id="{{ uid }}-tab-{{ loop.index }}" aria-controls="{{ uid }}-panel-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}" data-region="{{ (p.region or '')|trim|lower|escape_attr }}" data-partner-tab>
+                {% if p.logo.src %}<img src="{{ p.logo.src }}" alt="{{ (pname or p.logo.alt or 'Partner')|escape_attr }}"{% if p.logo.width %} width="{{ p.logo.width }}"{% endif %}{% if p.logo.height %} height="{{ p.logo.height }}"{% endif %} loading="lazy">{% else %}<span>{{ pname|escape_html }}</span>{% endif %}
+              </button>
+            {% endfor %}
+          </div>
+          <div class="partner-feature-panels">
+            {% for p in valid_partners %}
+              {% set pname = (p.partner_name or "")|trim %}
+              <div class="partner-feature-panel" role="tabpanel" id="{{ uid }}-panel-{{ loop.index }}" aria-labelledby="{{ uid }}-tab-{{ loop.index }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
+                <div class="partner-feature-panel-logo flex items-center justify-center" aria-hidden="true">
+                  {% if p.logo.src %}<img src="{{ p.logo.src }}" alt=""{% if p.logo.width %} width="{{ p.logo.width }}"{% endif %}{% if p.logo.height %} height="{{ p.logo.height }}"{% endif %} loading="lazy">{% else %}<span>{{ pname|escape_html }}</span>{% endif %}
+                </div>
+                <div class="partner-feature-panel-content">
+                  {% if (p.title or "")|trim %}<div class="partner-feature-panel-title"><h4>{{ p.title|escape_html }}</h4></div>{% endif %}
+                  {% if p.description and (p.description|striptags|trim) %}<div class="section-description">{{ p.description|regex_replace("<li((?: [^>]*)?)>([[:space:]]*)<(ul|ol)", "<li$1 data-list-only>$2<$3") }}</div>{% endif %}
+                  {% if p.services and (p.services|striptags|trim) %}
+                    <div class="partner-feature-services">
+                      {% if (p.services_title or "")|trim %}<div class="partner-feature-services-title"><h5>{{ p.services_title|escape_html }}</h5></div>{% endif %}
+                      <div class="section-description">{{ p.services|regex_replace("<li((?: [^>]*)?)>([[:space:]]*)<(ul|ol)", "<li$1 data-list-only>$2<$3") }}</div>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          {% if valid_partners|length > 1 %}
+            <div class="partner-feature-nav flex items-center justify-center" data-partner-nav hidden>
+              <button type="button" class="partner-feature-arrow flex items-center justify-center" data-partner-prev><span class="visually-hidden">Previous partner</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="partner-feature-dots flex items-center" aria-hidden="true" data-partner-dots></div>
+              <button type="button" class="partner-feature-arrow flex items-center justify-center" data-partner-next><span class="visually-hidden">Next partner</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}

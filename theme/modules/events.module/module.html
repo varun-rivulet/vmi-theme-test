@@ -1,0 +1,143 @@
+{# Featured event with upcoming events #}
+{% set s = module.style %}
+{% set bg = s.background %}
+{% set sp = s.spacing %}
+{% set ca = s.content_align %}
+{% set cd = s.card %}
+{% set cc = s.cards %}
+{% set adv = module.advanced %}
+{% set colors = theme.global_colors %}
+{% set valid_buttons = [] %}
+{% for item in module.buttons %}{% if (item.text or "")|trim and (item.link.url.href or is_in_editor) %}{% do valid_buttons.append(item) %}{% endif %}{% endfor %}
+{% set valid_events = [] %}
+{% for item in module.events %}{% if (item.title or "")|trim %}{% do valid_events.append(item) %}{% endif %}{% endfor %}
+{% set has_eyebrow = (module.eyebrow or "")|trim %}
+{% set has_heading = module.heading and (module.heading or "")|striptags|trim %}
+{% set has_description = module.description and (module.description or "")|striptags|trim %}
+{% set has_bg_color = bg.type == "color" %}
+{% set has_bg_image = bg.type == "image" and bg.image.src %}
+{% set has_bg_gradient = bg.type == "gradient" %}
+{% set container_max = theme.spacing.maximum_content_width or 1320 %}
+{% set width_value = ca.width or 720 %}
+{% set content_width = (width_value if width_value < container_max else container_max) if ca.custom_width else 0 %}
+{% set section_id = (adv.section_id or "")|trim|lower|regex_replace("[^a-z0-9 -]", "")|regex_replace("[ -]+", "-")|regex_replace("^-+|-+$", "") %}
+{% set uid = (name or "events")|lower|regex_replace("[^a-z0-9_-]", "-") %}
+
+{% macro link_button(text, style, arrow, link) %}
+  {% set url = link.url %}
+  {% set href = url.href or "" %}
+  {% if href and url.type == "EMAIL_ADDRESS" and "mailto:" not in href %}{% set href = "mailto:" ~ href %}{% endif %}
+  {% if href and url.type in ["PHONE", "PHONE_NUMBER"] and "tel:" not in href %}{% set href = "tel:" ~ href %}{% endif %}
+  {% set rel = [] %}
+  {% if link.open_in_new_tab %}{% do rel.append("noopener") %}{% do rel.append("noreferrer") %}{% endif %}
+  {% if link.no_follow %}{% do rel.append("nofollow") %}{% endif %}
+  {% if link.sponsored %}{% do rel.append("sponsored") %}{% endif %}
+  {% if link.user_generated_content %}{% do rel.append("ugc") %}{% endif %}
+  <a class="{{ 'text-link' if style == 'text-link' else 'btn btn-' ~ (style or 'primary') }}{% if arrow %} has-arrow{% endif %}"{% if href %} href="{{ href|escape_attr }}"{% endif %}{% if link.open_in_new_tab %} target="_blank"{% endif %}{% if rel %} rel="{{ rel|join(' ') }}"{% endif %}>{{ text|escape_html }}{% if arrow %}<svg class="btn-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}</a>
+{% endmacro %}
+
+{% set bg_hex = "" %}
+{% if has_bg_color %}
+  {% set bg_hex = bg.color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.color.opacity if bg.color.color and bg.color.opacity is number else 100) / 100 %}
+{% elif has_bg_image %}
+  {% set bg_hex = bg.overlay_color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.overlay_color.opacity if bg.overlay_color.opacity is number else 50) / 100 %}
+{% endif %}
+{% if bg_hex %}
+  {% set bg_rgb = bg_hex|convert_rgb|replace(" ", "")|split(",") %}
+  {% set bg_css = bg_hex if bg_alpha >= 1 else "rgba(" ~ (bg_rgb|join(",")) ~ "," ~ bg_alpha ~ ")" %}
+{% elif has_bg_gradient %}
+  {% set grad_start = bg.gradient_start.color or colors.secondary.color %}
+  {% set grad_end = bg.gradient_end.color or colors.dark.color %}
+{% endif %}
+{% set panel_hex = cc.panel_color.color or colors.primary_tint.color %}
+{% set panel_alpha = (cc.panel_color.opacity if cc.panel_color.opacity is number else 33) / 100 %}
+{% set panel_css = panel_hex if panel_alpha >= 1 else "rgba(" ~ (panel_hex|convert_rgb|replace(" ", "")) ~ "," ~ panel_alpha ~ ")" %}
+{% set overlay_hex = cc.overlay_color.color or colors.text.color %}
+{% set overlay_alpha = (cc.overlay_color.opacity if cc.overlay_color.opacity is number else 55) / 100 %}
+
+{% if adv.show_section and valid_events %}
+  {% set classes = ["events", "text-align-" ~ ca.text_align_desktop] %}
+  {% if ca.text_align_mobile != "inherit" %}{% do classes.append("text-align-mobile-" ~ ca.text_align_mobile) %}{% endif %}
+  {% set pad_preset = sp.preset if sp.preset in ["s", "m", "l"] else "l" %}
+  {% if not sp.change_spacing %}{% do classes.append("section-pt-" ~ pad_preset) %}{% do classes.append("section-pb-" ~ pad_preset) %}{% endif %}
+  {% if has_bg_image %}{% do classes.append("has-bg-image") %}{% do classes.append("bg-position-" ~ (bg.position or "center")) %}{% endif %}
+  {% if adv.hide_desktop %}{% do classes.append("hide-desktop") %}{% endif %}
+  {% if adv.hide_tablet %}{% do classes.append("hide-tablet") %}{% endif %}
+  {% if adv.hide_mobile %}{% do classes.append("hide-mobile") %}{% endif %}
+  {% if (adv.custom_class or "")|trim %}{% do classes.append((adv.custom_class or "")|trim|escape_attr) %}{% endif %}
+
+  {% require_css %}
+  <style>
+  {% scope_css %}
+  {% for row in [["desktop", ""], ["laptop", "1200.98"], ["tablet", "991.98"], ["mobile", "767.98"]] %}
+    {% set tier = row[0] %}
+    {% set decl = [] %}
+    {% if sp.change_spacing %}
+      {% set pad = sp[tier].padding %}
+      {% for side in ["top", "right", "bottom", "left"] %}{% if pad[side].value is number %}{% do decl.append("padding-" ~ side ~ ":" ~ pad[side].value ~ (pad[side].units or "px")) %}{% endif %}{% endfor %}
+    {% endif %}
+    {% if tier == "desktop" %}{% do decl.append("--events-panel-bg:" ~ panel_css) %}{% do decl.append("--events-overlay:" ~ overlay_hex) %}{% do decl.append("--events-overlay-opacity:" ~ overlay_alpha) %}{% endif %}
+    {% if tier == "desktop" and has_bg_color %}{% do decl.append("background-color:" ~ bg_css) %}{% endif %}
+    {% if tier == "desktop" and has_bg_image %}{% do decl.append('background-image:url("' ~ resize_image_url(bg.image.src, 1920) ~ '")') %}{% do decl.append("background-color:" ~ bg_hex) %}{% do decl.append("--overlay-color:" ~ bg_hex) %}{% do decl.append("--overlay-opacity:" ~ bg_alpha) %}{% endif %}
+    {% if tier == "desktop" and has_bg_gradient %}{% do decl.append("background-color:" ~ grad_end) %}{% do decl.append("background-image:linear-gradient(to " ~ (bg.gradient_direction or "right")|replace("-", " ") ~ "," ~ grad_start ~ "," ~ grad_end ~ ")") %}{% endif %}
+    {% if decl %}{% if row[1] %}@media (max-width:{{ row[1] }}px){.events{ {{- decl|join(";") -}} }}{% else %}.events{ {{- decl|join(";") -}} }{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if content_width %}.events .events-intro{max-width:{{ content_width }}px}{% endif %}
+  {% end_scope_css %}
+  </style>
+  {% end_require_css %}
+
+  <section{% if section_id %} id="{{ section_id }}"{% endif %} class="{{ classes|join(' ') }}" data-events>
+    <div class="container">
+      {% if has_eyebrow or has_heading or has_description %}
+        <div class="section-content events-intro{% if content_width %} content-align-{{ ca.block_position or 'left' }}{% endif %}{% if cd.divider and has_heading %} has-divider{% endif %}">
+          {% if has_eyebrow %}<div class="section-eyebrow"><p>{{ module.eyebrow|escape_html }}</p></div>{% endif %}
+          {% if has_heading %}<div class="section-title">{{ module.heading }}</div>{% endif %}
+          {% if has_description %}<div class="section-description">{{ module.description }}</div>{% endif %}
+        </div>
+      {% endif %}
+      <ul class="events-cards list-reset events-count-{{ valid_events|length }}">
+        {% for item in valid_events %}
+          {% set panel_id = "events-" ~ uid ~ "-" ~ loop.index %}
+          {% set img = item.image %}
+          {% set has_button = (item.button_text or "")|trim and (item.button_link.url.href or is_in_editor) %}
+          {% set has_meta = (item.date_time or "")|trim or (item.location or "")|trim %}
+          <li class="events-card{% if loop.first %} is-open{% endif %}{% if not img.src %} has-no-image{% endif %}" data-events-card>
+            {% if img.src %}
+              <div class="events-card-media">
+                {% set img_big = img.width and img.width > 1000 %}
+                <img src="{{ resize_image_url(img.src, 1000) if img_big else img.src }}" alt="{{ (img.alt or '')|escape_attr }}"{% if img.width %} width="{{ 1000 if img_big else img.width }}"{% endif %}{% if img.height and img.width %} height="{{ (img.height * 1000 / img.width)|round|int if img_big else img.height }}"{% endif %} loading="lazy">
+              </div>
+            {% endif %}
+            <div class="events-card-content">
+              <div class="events-card-title"><h3>{{ item.title|escape_html }}</h3></div>
+              {% if (item.summary or "")|trim %}<p class="events-card-summary">{{ item.summary|escape_html }}</p>{% endif %}
+              <div class="events-card-details" id="{{ panel_id }}">
+                {% if has_meta %}
+                  <ul class="events-card-meta list-reset">
+                    {% if (item.date_time or "")|trim %}<li>{{ item.date_time|escape_html }}</li>{% endif %}
+                    {% if (item.location or "")|trim %}<li>{{ item.location|escape_html }}</li>{% endif %}
+                  </ul>
+                {% endif %}
+                {% if item.description and (item.description or "")|striptags|trim %}<div class="events-card-description">{{ item.description }}</div>{% endif %}
+                {% if has_button %}<div class="events-card-button">{{ link_button(item.button_text, item.button_style, item.button_arrow, item.button_link) }}</div>{% endif %}
+              </div>
+            </div>
+            <button class="events-card-toggle" type="button" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="{{ panel_id }}" data-events-toggle>
+              <span class="visually-hidden">{{ item.title|escape_html }} details</span>
+              <svg class="events-card-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="3"/><path d="M12.5 20h15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="events-card-icon-plus" d="M20 12.5v15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            </button>
+          </li>
+        {% endfor %}
+      </ul>
+      {% if valid_buttons %}
+        <div class="section-buttons btn-group flex flex-wrap items-center events-buttons buttons-align-{{ cd.buttons_align or 'center' }}">
+          {% for item in valid_buttons %}{{ link_button(item.text, item.style, item.arrow, item.link) }}{% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}

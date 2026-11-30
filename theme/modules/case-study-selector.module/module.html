@@ -1,0 +1,189 @@
+{# Featured case study selector #}
+{% set s = module.style %}
+{% set bg = s.background %}
+{% set sp = s.spacing %}
+{% set ca = s.content_align %}
+{% set ft = s.featured %}
+{% set cs = s.card %}
+{% set adv = module.advanced %}
+{% set img = module.image %}
+{% set colors = theme.global_colors %}
+{% set uid = "csel-" ~ (name or "module")|string|regex_replace("[^A-Za-z0-9_-]", "") %}
+{% set card_style = cs.style if cs.style in ["sky-blue", "white", "outline"] else "sky-blue" %}
+{% set card_btn = cs.button_style or "white-outline" %}
+
+{% macro render_button(item) %}
+  {% set url = item.link.url %}
+  {% set href = url.href or "" %}
+  {% if href and url.type == "EMAIL_ADDRESS" and "mailto:" not in href %}{% set href = "mailto:" ~ href %}{% endif %}
+  {% if href and url.type in ["PHONE", "PHONE_NUMBER"] and "tel:" not in href %}{% set href = "tel:" ~ href %}{% endif %}
+  {% set rel = [] %}
+  {% if item.link.open_in_new_tab %}{% do rel.append("noopener") %}{% do rel.append("noreferrer") %}{% endif %}
+  {% if item.link.no_follow %}{% do rel.append("nofollow") %}{% endif %}
+  {% if item.link.sponsored %}{% do rel.append("sponsored") %}{% endif %}
+  {% if item.link.user_generated_content %}{% do rel.append("ugc") %}{% endif %}
+  <a class="{{ 'text-link' if item.style == 'text-link' else 'btn btn-' ~ item.style }}{% if item.arrow %} has-arrow{% endif %}"{% if href %} href="{{ href|escape_attr }}"{% endif %}{% if item.link.open_in_new_tab %} target="_blank"{% endif %}{% if rel %} rel="{{ rel|join(' ') }}"{% endif %}>{{ item.text|escape_html }}{% if item.arrow %}<svg class="btn-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}</a>
+{% endmacro %}
+
+{% set valid_buttons = [] %}
+{% for item in module.buttons %}{% if (item.text or "")|trim and (item.link.url.href or is_in_editor) %}{% do valid_buttons.append(item) %}{% endif %}{% endfor %}
+{% set listing_buttons = [] %}
+{% for item in module.listing_buttons %}{% if (item.text or "")|trim and (item.link.url.href or is_in_editor) %}{% do listing_buttons.append(item) %}{% endif %}{% endfor %}
+{% set valid_cards = [] %}
+{% set topic_keys = [] %}
+{% set topic_labels = [] %}
+{% for card in module.cards %}
+  {% if (card.title or "")|trim or card.image.src %}
+    {% do valid_cards.append(card) %}
+    {% set t = (card.topic or "")|trim %}
+    {% if t and t|lower not in topic_keys %}{% do topic_keys.append(t|lower) %}{% do topic_labels.append(t) %}{% endif %}
+  {% endif %}
+{% endfor %}
+{% set has_eyebrow = (module.eyebrow or "")|trim %}
+{% set has_heading = module.heading and (module.heading or "")|striptags|trim %}
+{% set has_description = module.description and ((module.description or "")|striptags|trim or "<img" in module.description or "<iframe" in module.description) %}
+{% set has_image = img.src %}
+{% set has_featured_text = has_eyebrow or has_heading or has_description or valid_buttons %}
+{% set has_featured = has_featured_text or has_image %}
+{% set has_listing_title = (module.listing_title or "")|trim %}
+{% set show_filter = module.show_filter and topic_keys|length > 1 %}
+{% set has_bg_color = bg.type == "color" %}
+{% set has_bg_image = bg.type == "image" and bg.image.src %}
+{% set has_bg_gradient = bg.type == "gradient" %}
+{% set container_max = theme.spacing.maximum_content_width or 1320 %}
+{% set section_id = (adv.section_id or "")|trim|lower|regex_replace("[^a-z0-9 -]", "")|regex_replace("[ -]+", "-")|regex_replace("^-+|-+$", "") %}
+
+{% set bg_hex = "" %}
+{% if has_bg_color %}
+  {% set bg_hex = bg.color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.color.opacity if bg.color.color and bg.color.opacity is number else 100) / 100 %}
+{% elif has_bg_image %}
+  {% set bg_hex = bg.overlay_color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.overlay_color.opacity if bg.overlay_color.opacity is number else 50) / 100 %}
+{% endif %}
+{% if bg_hex %}
+  {% set bg_rgb = bg_hex|convert_rgb|replace(" ", "")|split(",") %}
+  {% set bg_css = bg_hex if bg_alpha >= 1 else "rgba(" ~ (bg_rgb|join(",")) ~ "," ~ bg_alpha ~ ")" %}
+{% elif has_bg_gradient %}
+  {% set grad_start = bg.gradient_start.color or colors.secondary.color %}
+  {% set grad_end = bg.gradient_end.color or colors.dark.color %}
+{% endif %}
+{% set panel_hex = ft.panel_color.color or colors.white.color %}
+{% set panel_alpha = (ft.panel_color.opacity if ft.panel_color.color and ft.panel_color.opacity is number else 100) / 100 %}
+{% set panel_css = panel_hex if panel_alpha >= 1 else "rgba(" ~ (panel_hex|convert_rgb|replace(" ", "")) ~ "," ~ panel_alpha ~ ")" %}
+
+{% if adv.show_section and (has_featured or valid_cards) %}
+  {% set classes = ["case-study-selector", "text-align-" ~ (ca.text_align_desktop or "left")] %}
+  {% if ca.text_align_mobile and ca.text_align_mobile != "inherit" %}{% do classes.append("text-align-mobile-" ~ ca.text_align_mobile) %}{% endif %}
+  {% set pad_preset = sp.preset if sp.preset in ["s", "m", "l"] else "m" %}
+  {% if not sp.change_spacing %}{% do classes.append("section-pt-" ~ pad_preset) %}{% do classes.append("section-pb-" ~ pad_preset) %}{% endif %}
+  {% if has_bg_image %}{% do classes.append("has-bg-image") %}{% do classes.append("bg-position-" ~ (bg.position or "center")) %}{% endif %}
+  {% if adv.hide_desktop %}{% do classes.append("hide-desktop") %}{% endif %}
+  {% if adv.hide_tablet %}{% do classes.append("hide-tablet") %}{% endif %}
+  {% if adv.hide_mobile %}{% do classes.append("hide-mobile") %}{% endif %}
+  {% if (adv.custom_class or "")|trim %}{% do classes.append((adv.custom_class or "")|trim|escape_attr) %}{% endif %}
+
+  {% require_css %}
+  <style>
+  {% scope_css %}
+  .case-study-selector{--panel-bg:{{ panel_css }}}
+  {% for row in [["desktop", ""], ["laptop", "1200.98"], ["tablet", "991.98"], ["mobile", "767.98"]] %}
+    {% set tier = row[0] %}
+    {% set decl = [] %}
+    {% if sp.change_spacing %}
+      {% set pad = sp[tier].padding %}
+      {% for side in ["top", "right", "bottom", "left"] %}{% if pad[side].value is number %}{% do decl.append("padding-" ~ side ~ ":" ~ pad[side].value ~ (pad[side].units or "px")) %}{% endif %}{% endfor %}
+    {% endif %}
+    {% if tier == "desktop" and has_bg_color %}{% do decl.append("background-color:" ~ bg_css) %}{% endif %}
+    {% if tier == "desktop" and has_bg_image %}{% do decl.append('background-image:url("' ~ resize_image_url(bg.image.src, 1920) ~ '")') %}{% do decl.append("background-color:" ~ bg_hex) %}{% do decl.append("--overlay-color:" ~ bg_hex) %}{% do decl.append("--overlay-opacity:" ~ bg_alpha) %}{% endif %}
+    {% if tier == "desktop" and has_bg_gradient %}{% do decl.append("background-color:" ~ grad_end) %}{% do decl.append("background-image:linear-gradient(to " ~ (bg.gradient_direction or "right")|replace("-", " ") ~ "," ~ grad_start ~ "," ~ grad_end ~ ")") %}{% endif %}
+    {% if decl %}{% if row[1] %}@media (max-width:{{ row[1] }}px){.case-study-selector{ {{- decl|join(";") -}} }}{% else %}.case-study-selector{ {{- decl|join(";") -}} }{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% end_scope_css %}
+  </style>
+  {% end_require_css %}
+
+  <section{% if section_id %} id="{{ section_id }}"{% endif %} class="{{ classes|join(' ') }}" data-case-study-selector>
+    <div class="container">
+      {% if has_featured %}
+        <div class="case-study-selector-featured{% if has_image and has_featured_text %} has-media{% endif %}">
+          {% if has_eyebrow or has_heading or has_description or valid_buttons %}
+            <div class="case-study-selector-featured-content section-content{% if ft.divider and has_heading %} has-divider{% endif %}">
+              {% if has_eyebrow %}<div class="section-eyebrow"><p>{{ module.eyebrow|escape_html }}</p></div>{% endif %}
+              {% if has_heading %}<div class="section-title">{{ module.heading }}</div>{% endif %}
+              {% if has_description %}<div class="section-description">{{ module.description|regex_replace("<li((?: [^>]*)?)>([[:space:]]*)<(ul|ol)", "<li$1 data-list-only>$2<$3")|replace("<table", '<div class="table-scroll" tabindex="0"><table')|replace("</table>", "</table></div>") }}</div>{% endif %}
+              {% if valid_buttons %}
+                <div class="section-buttons btn-group flex flex-wrap items-center">
+                  {% for item in valid_buttons %}{{ render_button(item) }}{% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+          {% if has_image %}
+            <div class="case-study-selector-featured-media relative overflow-hidden">
+              {% set img_big = img.width and img.width > 1600 %}
+              <img src="{{ resize_image_url(img.src, 1600) if img_big else img.src }}" alt="{{ img.alt|escape_attr }}"{% if img.width %} width="{{ 1600 if img_big else img.width }}"{% endif %}{% if img.height %} height="{{ (img.height * 1600 / img.width)|round|int if img_big else img.height }}"{% endif %} loading="lazy">
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if valid_cards %}
+        <div class="case-study-selector-listing">
+          {% if has_listing_title or show_filter %}
+            <div class="case-study-selector-listing-head">
+              {% if has_listing_title %}<div class="case-study-selector-listing-title"><h3>{{ module.listing_title|escape_html }}</h3></div>{% endif %}
+              {% if show_filter %}
+                <div class="case-study-selector-filter">
+                  <label for="{{ uid }}-topic">{{ (module.filter_label or "Topic")|escape_html }}</label>
+                  <div class="case-study-selector-select relative">
+                    <select id="{{ uid }}-topic" data-case-study-filter>
+                      <option value="">{{ (module.filter_all or "All topics")|escape_html }}</option>
+                      {% for t in topic_labels %}<option value="{{ topic_keys[loop.index0]|escape_attr }}">{{ t|escape_html }}</option>{% endfor %}
+                    </select>
+                    <svg class="pointer-none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+          {% if show_filter %}<div class="case-study-selector-status" role="status" data-case-study-status data-no-results="{{ (module.no_results or '')|escape_attr }}"></div>{% endif %}
+          <ul class="case-study-selector-cards list-reset grid card-{{ card_style }}">
+            {% for card in valid_cards %}
+              {% set curl = card.link.url %}
+              {% set chref = curl.href or "" %}
+              {% set crel = [] %}
+              {% if card.link.open_in_new_tab %}{% do crel.append("noopener") %}{% do crel.append("noreferrer") %}{% endif %}
+              {% if card.link.no_follow %}{% do crel.append("nofollow") %}{% endif %}
+              {% if card.link.sponsored %}{% do crel.append("sponsored") %}{% endif %}
+              {% if card.link.user_generated_content %}{% do crel.append("ugc") %}{% endif %}
+              <li class="case-study-selector-card flex flex-column" data-topic="{{ (card.topic or '')|trim|lower|escape_attr }}">
+                {% if card.image.src %}
+                  <div class="case-study-selector-card-media">
+                    {% set cimg_big = card.image.width and card.image.width > 900 %}
+                    <img src="{{ resize_image_url(card.image.src, 900) if cimg_big else card.image.src }}" alt="{{ card.image.alt|escape_attr }}"{% if card.image.width %} width="{{ 900 if cimg_big else card.image.width }}"{% endif %}{% if card.image.height %} height="{{ (card.image.height * 900 / card.image.width)|round|int if cimg_big else card.image.height }}"{% endif %} loading="lazy">
+                  </div>
+                {% endif %}
+                <div class="case-study-selector-card-body flex flex-column flex-1">
+                  {% if (card.title or "")|trim %}<div class="case-study-selector-card-title"><h4>{{ card.title|escape_html }}</h4></div>{% endif %}
+                  {% if (card.summary or "")|trim %}<div class="case-study-selector-card-summary"><p>{{ card.summary|escape_html }}</p></div>{% endif %}
+                  {% if (card.button_text or "")|trim and (chref or is_in_editor) %}
+                    <div class="case-study-selector-card-button flex justify-center">
+                      <a class="{{ 'text-link' if card_btn == 'text-link' else 'btn btn-' ~ card_btn }}"{% if chref %} href="{{ chref|escape_attr }}"{% endif %}{% if card.link.open_in_new_tab %} target="_blank"{% endif %}{% if crel %} rel="{{ crel|join(' ') }}"{% endif %}>{{ card.button_text|escape_html }}</a>
+                    </div>
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+          {% if listing_buttons %}
+            <div class="case-study-selector-more btn-group flex flex-wrap items-center buttons-align-{{ cs.buttons_align or 'center' }}">
+              {% for item in listing_buttons %}{{ render_button(item) }}{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}

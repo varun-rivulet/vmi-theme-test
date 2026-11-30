@@ -1,0 +1,148 @@
+{# Recent news #}
+{% set s = module.style %}
+{% set bg = s.background %}
+{% set sp = s.spacing %}
+{% set ca = s.content_align %}
+{% set cd = s.card %}
+{% set cc = s.cards %}
+{% set adv = module.advanced %}
+{% set rm = module.read_more %}
+{% set colors = theme.global_colors %}
+{% set valid_buttons = [] %}
+{% for item in module.buttons %}{% if (item.text or "")|trim and (item.link.url.href or is_in_editor) %}{% do valid_buttons.append(item) %}{% endif %}{% endfor %}
+{% set has_eyebrow = (module.eyebrow or "")|trim %}
+{% set has_heading = module.heading and (module.heading or "")|striptags|trim %}
+{% set has_description = module.description and (module.description or "")|striptags|trim %}
+{% set post_count = module.post_count if module.post_count is number and module.post_count > 0 else 3 %}
+{% set posts = blog_recent_posts(module.blog or "default", post_count) %}
+{% set uid = (name or "news")|lower|regex_replace("[^a-z0-9_-]", "-") %}
+{% set has_posts = posts and posts|length > 0 %}
+{% set rm_text = (rm.text or "")|trim %}
+{% set has_bg_color = bg.type == "color" %}
+{% set has_bg_image = bg.type == "image" and bg.image.src %}
+{% set has_bg_gradient = bg.type == "gradient" %}
+{% set container_max = theme.spacing.maximum_content_width or 1320 %}
+{% set width_value = ca.width or 560 %}
+{% set content_width = (width_value if width_value < container_max else container_max) if ca.custom_width else 0 %}
+{% set section_id = (adv.section_id or "")|trim|lower|regex_replace("[^a-z0-9 -]", "")|regex_replace("[ -]+", "-")|regex_replace("^-+|-+$", "") %}
+
+{% macro link_button(text, style, arrow, link, extra) %}
+  {% set url = link.url %}
+  {% set href = url.href or "" %}
+  {% if href and url.type == "EMAIL_ADDRESS" and "mailto:" not in href %}{% set href = "mailto:" ~ href %}{% endif %}
+  {% if href and url.type in ["PHONE", "PHONE_NUMBER"] and "tel:" not in href %}{% set href = "tel:" ~ href %}{% endif %}
+  {% set rel = [] %}
+  {% if link.open_in_new_tab %}{% do rel.append("noopener") %}{% do rel.append("noreferrer") %}{% endif %}
+  {% if link.no_follow %}{% do rel.append("nofollow") %}{% endif %}
+  {% if link.sponsored %}{% do rel.append("sponsored") %}{% endif %}
+  {% if link.user_generated_content %}{% do rel.append("ugc") %}{% endif %}
+  <a class="{{ 'text-link' if style == 'text-link' else 'btn btn-' ~ (style or 'primary') }}{% if arrow %} has-arrow{% endif %}"{% if href %} href="{{ href|escape_attr }}"{% endif %}{% if link.open_in_new_tab %} target="_blank"{% endif %}{% if rel %} rel="{{ rel|join(' ') }}"{% endif %}{{ extra }}>{{ text|escape_html }}{% if arrow %}<svg class="btn-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}</a>
+{% endmacro %}
+
+{% set bg_hex = "" %}
+{% if has_bg_color %}
+  {% set bg_hex = bg.color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.color.opacity if bg.color.color and bg.color.opacity is number else 100) / 100 %}
+{% elif has_bg_image %}
+  {% set bg_hex = bg.overlay_color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.overlay_color.opacity if bg.overlay_color.opacity is number else 50) / 100 %}
+{% endif %}
+{% if bg_hex %}
+  {% set bg_rgb = bg_hex|convert_rgb|replace(" ", "")|split(",") %}
+  {% set bg_css = bg_hex if bg_alpha >= 1 else "rgba(" ~ (bg_rgb|join(",")) ~ "," ~ bg_alpha ~ ")" %}
+{% elif has_bg_gradient %}
+  {% set grad_start = bg.gradient_start.color or colors.secondary.color %}
+  {% set grad_end = bg.gradient_end.color or colors.dark.color %}
+{% endif %}
+
+{% if adv.show_section and (has_posts or is_in_editor) %}
+  {% set classes = ["recent-news", "text-align-" ~ ca.text_align_desktop] %}
+  {% if ca.text_align_mobile != "inherit" %}{% do classes.append("text-align-mobile-" ~ ca.text_align_mobile) %}{% endif %}
+  {% set pad_preset = sp.preset if sp.preset in ["s", "m", "l"] else "l" %}
+  {% if not sp.change_spacing %}{% do classes.append("section-pt-" ~ pad_preset) %}{% do classes.append("section-pb-" ~ pad_preset) %}{% endif %}
+  {% if has_bg_image %}{% do classes.append("has-bg-image") %}{% do classes.append("bg-position-" ~ (bg.position or "center")) %}{% endif %}
+  {% if adv.hide_desktop %}{% do classes.append("hide-desktop") %}{% endif %}
+  {% if adv.hide_tablet %}{% do classes.append("hide-tablet") %}{% endif %}
+  {% if adv.hide_mobile %}{% do classes.append("hide-mobile") %}{% endif %}
+  {% if (adv.custom_class or "")|trim %}{% do classes.append((adv.custom_class or "")|trim|escape_attr) %}{% endif %}
+
+  {% require_css %}
+  <style>
+  {% scope_css %}
+  {% for row in [["desktop", ""], ["laptop", "1200.98"], ["tablet", "991.98"], ["mobile", "767.98"]] %}
+    {% set tier = row[0] %}
+    {% set decl = [] %}
+    {% if sp.change_spacing %}
+      {% set pad = sp[tier].padding %}
+      {% for side in ["top", "right", "bottom", "left"] %}{% if pad[side].value is number %}{% do decl.append("padding-" ~ side ~ ":" ~ pad[side].value ~ (pad[side].units or "px")) %}{% endif %}{% endfor %}
+    {% endif %}
+    {% if tier == "desktop" %}
+      {% do decl.append("--news-card-1:" ~ (cc.color_1.color or colors.text.color)) %}
+      {% do decl.append("--news-card-2:" ~ (cc.color_2.color or colors.dark.color)) %}
+      {% do decl.append("--news-card-3:" ~ (cc.color_3.color or colors.primary_tint.color)) %}
+      {% do decl.append("--news-card-2-start:" ~ (cc.color_2_start.color or colors.accent.color)) %}
+      {% if cc.color_1_start.color %}{% do decl.append("--news-card-1-start:" ~ cc.color_1_start.color) %}{% endif %}
+      {% if cc.color_3_start.color %}{% do decl.append("--news-card-3-start:" ~ cc.color_3_start.color) %}{% endif %}
+      {% do decl.append("--news-heading:" ~ (cd.heading_color.color or colors.heading.color)) %}
+    {% endif %}
+    {% if tier == "desktop" and has_bg_color %}{% do decl.append("background-color:" ~ bg_css) %}{% endif %}
+    {% if tier == "desktop" and has_bg_image %}{% do decl.append('background-image:url("' ~ resize_image_url(bg.image.src, 1920) ~ '")') %}{% do decl.append("background-color:" ~ bg_hex) %}{% do decl.append("--overlay-color:" ~ bg_hex) %}{% do decl.append("--overlay-opacity:" ~ bg_alpha) %}{% endif %}
+    {% if tier == "desktop" and has_bg_gradient %}{% do decl.append("background-color:" ~ grad_end) %}{% do decl.append("background-image:linear-gradient(to " ~ (bg.gradient_direction or "right")|replace("-", " ") ~ "," ~ grad_start ~ "," ~ grad_end ~ ")") %}{% endif %}
+    {% if decl %}{% if row[1] %}@media (max-width:{{ row[1] }}px){.recent-news{ {{- decl|join(";") -}} }}{% else %}.recent-news{ {{- decl|join(";") -}} }{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if content_width %}.recent-news .recent-news-intro{max-width:{{ content_width }}px}{% endif %}
+  {% end_scope_css %}
+  </style>
+  {% end_require_css %}
+
+  <section{% if section_id %} id="{{ section_id }}"{% endif %} class="{{ classes|join(' ') }}">
+    <div class="container">
+      <div class="recent-news-layout">
+        {% if has_eyebrow or has_heading or has_description %}
+          <div class="section-content recent-news-intro{% if content_width %} content-align-{{ ca.block_position or 'left' }}{% endif %}{% if cd.divider and has_heading %} has-divider{% endif %}">
+            {% if has_eyebrow %}<div class="section-eyebrow"><p>{{ module.eyebrow|escape_html }}</p></div>{% endif %}
+            {% if has_heading %}<div class="section-title">{{ module.heading }}</div>{% endif %}
+            {% if has_description %}<div class="section-description text-lg">{{ module.description }}</div>{% endif %}
+          </div>
+        {% endif %}
+        <div class="recent-news-list">
+          {% if has_posts %}
+            <ul class="recent-news-cards list-reset">
+              {% for post in posts %}
+                {% set title_id = "recent-news-" ~ uid ~ "-" ~ loop.index %}
+                {% set summary = (post.post_summary or "")|striptags|trim %}
+                {% set tone = cc["text_" ~ ((loop.index - 1) % 3 + 1)] or "light" %}
+                <li class="recent-news-card is-{{ 'dark' if tone == 'dark' else 'light' }}-text{% if not post.featured_image %} has-no-image{% endif %}">
+                  {% if post.featured_image %}
+                    <div class="recent-news-card-media">
+                      <img src="{{ resize_image_url(post.featured_image, 600) }}" alt="{{ (post.featured_image_alt_text or '')|escape_attr }}" width="600" height="560" loading="lazy">
+                    </div>
+                  {% endif %}
+                  <div class="recent-news-card-body">
+                    {% if module.show_date and post.publish_date %}<p class="recent-news-card-date"><time datetime="{{ post.publish_date|format_datetime('yyyy-MM-dd') }}">{{ post.publish_date|format_date('long') }}</time></p>{% endif %}
+                    <div class="recent-news-card-title"><h4 id="{{ title_id }}">{{ post.name|escape_html }}</h4></div>
+                    {% if summary %}<p class="recent-news-card-text">{{ summary|truncate(180, false, "…") }}</p>{% endif %}
+                    {% if rm_text %}
+                      <div class="recent-news-card-button">
+                        {% set rm_link = {"url": {"href": post.absolute_url, "type": "EXTERNAL"} } %}
+                        {{ link_button(rm_text, (rm.style_dark or "white") if tone == "dark" else (rm.style or "white-outline"), rm.arrow, rm_link, ' aria-describedby="' ~ title_id ~ '"') }}
+                      </div>
+                    {% endif %}
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="recent-news-empty">No blog posts yet. Pick a blog in the module settings, or publish a post in the selected blog. This note only shows in the editor.</p>
+          {% endif %}
+        </div>
+        {% if valid_buttons %}
+          <div class="section-buttons btn-group flex flex-wrap items-center recent-news-buttons buttons-align-{{ cd.buttons_align or 'left' }}">
+            {% for item in valid_buttons %}{{ link_button(item.text, item.style, item.arrow, item.link, "") }}{% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}

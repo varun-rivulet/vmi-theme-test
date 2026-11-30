@@ -1,0 +1,109 @@
+{# Form section #}
+{% set s = module.style %}
+{% set lay = s.layout %}
+{% set bg = s.background %}
+{% set sp = s.spacing %}
+{% set ca = s.content_align %}
+{% set card = s.card %}
+{% set adv = module.advanced %}
+{% set side = module.side %}
+{% set img = module.image %}
+{% set colors = theme.global_colors %}
+{% set layout = lay.layout if lay.layout in ["form", "image", "text"] else "form" %}
+{% set submit_style = lay.submit_style if lay.submit_style in ["primary", "secondary", "white", "accent", "primary-outline", "secondary-outline", "white-outline"] else "primary" %}
+{% set is_card = card.style == "dark" %}
+{% set has_eyebrow = (module.eyebrow or "")|trim %}
+{% set has_heading = module.heading and (module.heading or "")|striptags|trim %}
+{% set has_description = module.description and (module.description or "")|striptags|trim %}
+{% set has_form = module.form.form_id %}
+{% set has_image = layout == "image" and img.src %}
+{% set has_side = layout == "text" and ((side.eyebrow or "")|trim or (side.heading or "")|striptags|trim or (side.content or "")|striptags|trim) %}
+{% set has_bg_color = bg.type == "color" %}
+{% set has_bg_image = bg.type == "image" and bg.image.src %}
+{% set has_bg_gradient = bg.type == "gradient" %}
+{% set container_max = theme.spacing.maximum_content_width or 1320 %}
+{% set width_value = ca.width or 860 %}
+{% set content_width = (width_value if width_value < container_max else container_max) if ca.custom_width else 0 %}
+{% set section_id = (adv.section_id or "")|trim|lower|regex_replace("[^a-z0-9 -]", "")|regex_replace("[ -]+", "-")|regex_replace("^-+|-+$", "") %}
+
+{% set bg_hex = "" %}
+{% if has_bg_color %}
+  {% set bg_hex = bg.color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.color.opacity if bg.color.color and bg.color.opacity is number else 100) / 100 %}
+{% elif has_bg_image %}
+  {% set bg_hex = bg.overlay_color.color or colors.dark.color %}
+  {% set bg_alpha = (bg.overlay_color.opacity if bg.overlay_color.opacity is number else 50) / 100 %}
+{% endif %}
+{% if bg_hex %}
+  {% set bg_rgb = bg_hex|convert_rgb|replace(" ", "")|split(",") %}
+  {% set bg_css = bg_hex if bg_alpha >= 1 else "rgba(" ~ (bg_rgb|join(",")) ~ "," ~ bg_alpha ~ ")" %}
+{% elif has_bg_gradient %}
+  {% set grad_start = bg.gradient_start.color or colors.secondary.color %}
+  {% set grad_end = bg.gradient_end.color or colors.dark.color %}
+{% endif %}
+
+{% if adv.show_section and (has_form or has_heading or has_side) %}
+  {% set classes = ["form-section", "form-section-" ~ layout, "form-section-submit-" ~ submit_style, "submit-align-" ~ (card.buttons_align or "center"), "text-align-" ~ ca.text_align_desktop] %}
+  {% if lay.submit_arrow %}{% do classes.append("has-submit-arrow") %}{% endif %}
+  {% if layout == "image" and lay.image_side == "left" %}{% do classes.append("form-section-image-left") %}{% endif %}
+  {% if ca.text_align_mobile != "inherit" %}{% do classes.append("text-align-mobile-" ~ ca.text_align_mobile) %}{% endif %}
+  {% set pad_preset = sp.preset if sp.preset in ["s", "m", "l"] else "m" %}
+  {% if not sp.change_spacing %}{% do classes.append("section-pt-" ~ pad_preset) %}{% do classes.append("section-pb-" ~ pad_preset) %}{% endif %}
+  {% if has_bg_image %}{% do classes.append("has-bg-image") %}{% do classes.append("bg-position-" ~ (bg.position or "center")) %}{% endif %}
+  {% if adv.hide_desktop %}{% do classes.append("hide-desktop") %}{% endif %}
+  {% if adv.hide_tablet %}{% do classes.append("hide-tablet") %}{% endif %}
+  {% if adv.hide_mobile %}{% do classes.append("hide-mobile") %}{% endif %}
+  {% if (adv.custom_class or "")|trim %}{% do classes.append((adv.custom_class or "")|trim|escape_attr) %}{% endif %}
+
+  {% require_css %}
+  <style>
+  {% scope_css %}
+  {% if is_card %}.form-section{--form-card-bg:{{ card.card_color.color or colors.text.color }}}{% endif %}
+  {% for row in [["desktop", ""], ["laptop", "1200.98"], ["tablet", "991.98"], ["mobile", "767.98"]] %}
+    {% set tier = row[0] %}
+    {% set decl = [] %}
+    {% if sp.change_spacing %}
+      {% set pad = sp[tier].padding %}
+      {% for side_name in ["top", "right", "bottom", "left"] %}{% if pad[side_name].value is number %}{% do decl.append("padding-" ~ side_name ~ ":" ~ pad[side_name].value ~ (pad[side_name].units or "px")) %}{% endif %}{% endfor %}
+    {% endif %}
+    {% if tier == "desktop" and has_bg_color %}{% do decl.append("background-color:" ~ bg_css) %}{% endif %}
+    {% if tier == "desktop" and has_bg_image %}{% do decl.append('background-image:url("' ~ resize_image_url(bg.image.src, 1920) ~ '")') %}{% do decl.append("background-color:" ~ bg_hex) %}{% do decl.append("--overlay-color:" ~ bg_hex) %}{% do decl.append("--overlay-opacity:" ~ bg_alpha) %}{% endif %}
+    {% if tier == "desktop" and has_bg_gradient %}{% do decl.append("background-color:" ~ grad_end) %}{% do decl.append("background-image:linear-gradient(to " ~ (bg.gradient_direction or "right")|replace("-", " ") ~ "," ~ grad_start ~ "," ~ grad_end ~ ")") %}{% endif %}
+    {% if decl %}{% if row[1] %}@media (max-width:{{ row[1] }}px){.form-section{ {{- decl|join(";") -}} }}{% else %}.form-section{ {{- decl|join(";") -}} }{% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if content_width %}.form-section .section-content{max-width:{{ content_width }}px}{% endif %}
+  {% end_scope_css %}
+  </style>
+  {% end_require_css %}
+
+  <section{% if section_id %} id="{{ section_id }}"{% endif %} class="{{ classes|join(' ') }}">
+    <div class="container">
+      <div class="section-content form-section-layout{% if content_width %} content-align-{{ ca.block_position or 'center' }}{% endif %}{% if has_image %} has-image{% endif %}{% if has_side %} has-side{% endif %}">
+        {% if has_side %}
+          <div class="form-section-side{% if card.divider and (side.heading or '')|striptags|trim %} has-divider{% endif %}">
+            {% if (side.eyebrow or "")|trim %}<div class="section-eyebrow"><p>{{ side.eyebrow|escape_html }}</p></div>{% endif %}
+            {% if (side.heading or "")|striptags|trim %}<div class="section-title">{{ side.heading }}</div>{% endif %}
+            {% if (side.content or "")|striptags|trim %}<div class="section-description form-section-side-text">{{ side.content|regex_replace("<li((?: [^>]*)?)>([[:space:]]*)<(ul|ol)", "<li$1 data-list-only>$2<$3")|replace("<table", '<div class="table-scroll" tabindex="0"><table')|replace("</table>", "</table></div>") }}</div>{% endif %}
+          </div>
+        {% endif %}
+        <div class="form-section-main{% if is_card %} form-section-card{% endif %}">
+          {% if has_eyebrow %}<div class="section-eyebrow"><p>{{ module.eyebrow|escape_html }}</p></div>{% endif %}
+          {% if has_heading %}<div class="section-title">{{ module.heading }}</div>{% endif %}
+          {% if has_description %}<div class="section-description">{{ module.description }}</div>{% endif %}
+          {% if has_form %}
+            <div class="form-section-form">
+              {% form "form_section_form" form_to_use="{{ module.form.form_id }}" response_response_type="{{ module.form.response_type }}" response_message="{{ module.form.message }}" response_redirect_id="{{ module.form.redirect_id }}" response_redirect_url="{{ module.form.redirect_url }}" %}
+            </div>
+          {% endif %}
+        </div>
+        {% if has_image %}
+          <div class="form-section-media img-radius">
+            {% set img_big = img.width and img.width > 1200 %}
+            <img src="{{ resize_image_url(img.src, 1200) if img_big else img.src }}" alt="{{ img.alt|escape_attr }}"{% if img.width and img.height %} width="{{ 1200 if img_big else img.width }}" height="{{ (img.height * 1200 / img.width)|round|int if img_big else img.height }}"{% endif %} loading="lazy">
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}

@@ -1,0 +1,39 @@
+{# Image + Text #}
+.image-text .image-text-layout{grid-template-columns:minmax(0,638fr) minmax(0,706fr);column-gap:calc(var(--grid-gap) * 3);align-items:center}
+.image-text-media-left .image-text-layout{grid-template-columns:minmax(0,706fr) minmax(0,638fr)}
+.image-text-media-left .image-text-media{order:-1}
+.image-text .image-text-single{grid-template-columns:minmax(0,1fr)}
+.image-text .section-eyebrow{margin-bottom:var(--space-paragraph)}
+.image-text .has-divider .section-title{padding-bottom:var(--space-heading-content);border-bottom:calc(var(--line-width) * 2) solid var(--divider-color, var(--color-muted))}
+.image-text .section-buttons{margin-top:var(--space-heading-content)}
+.image-text .section-buttons:first-child{margin-top:0}
+.image-text .buttons-align-left{justify-content:flex-start}
+.image-text .buttons-align-center{justify-content:center}
+.image-text .buttons-align-right{justify-content:flex-end}
+.image-text .image-text-media{isolation:isolate;aspect-ratio:706 / 655;border-radius:var(--image-radius)}
+.image-text .image-text-band,.image-text .image-text-photo{position:absolute;inset:0}
+.image-text .image-text-photo img{display:block}
+.image-text .image-text-band-1{background-color:var(--band-1, var(--color-accent));clip-path:polygon(7.93% 0%,6.94% 6.26%,6.23% 12.52%,6.09% 18.78%,6.09% 25.04%,6.52% 31.3%,7.37% 36.64%,100% 36.64%,100% 0%)}
+.image-text .image-text-band-3{background-color:var(--band-3, var(--color-primary));clip-path:polygon(5.67% 60.76%,4.53% 62.6%,3.12% 68.85%,1.98% 75.11%,1.27% 81.37%,0.99% 87.63%,0.99% 93.89%,1.42% 100%,100% 100%,100% 60.76%)}
+.image-text .image-text-band-2{background-color:var(--band-2, var(--color-primary-tint));clip-path:polygon(21.53% 0%,17.71% 6.26%,14.73% 12.52%,12.18% 18.78%,10.2% 25.04%,8.5% 31.3%,7.22% 37.56%,6.37% 43.82%,5.81% 50.08%,5.67% 56.34%,5.95% 62.6%,6.37% 68.85%,7.22% 75.11%,8.36% 81.37%,9.92% 87.63%,11.9% 93.89%,14.16% 100%,100% 100%,100% 0%)}
+.image-text .image-text-media-stylized .image-text-photo{clip-path:polygon(40.37% 0%,33% 6.26%,27.41% 12.52%,22.88% 18.78%,19.26% 25.04%,16.36% 31.3%,14.02% 37.56%,12.32% 43.82%,11.19% 50.08%,10.55% 56.34%,10.41% 62.6%,10.91% 68.85%,11.97% 75.11%,13.74% 81.37%,16.36% 87.63%,19.9% 93.89%,24.79% 100%,100% 100%,100% 0%)}
+.image-text-media-left .image-text-media-stylized,.image-text-media-left .image-text-media-stylized img{transform:scaleX(-1)}
+.image-text .image-text-card{overflow:hidden;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(var(--grid-gap) * 1.75);color:var(--scheme-text);border-radius:var(--card-radius);box-shadow:var(--shadow-md)}
+.image-text .image-text-card .image-text-content{padding:var(--grid-gap)}
+.image-text .image-text-card .image-text-media{align-self:stretch;aspect-ratio:692 / 655;border-radius:0}
+.image-text .image-text-card .image-text-band-1{z-index:10;clip-path:polygon(3.32% 0%,2.89% 6.26%,2.75% 12.52%,2.75% 18.78%,2.89% 25.04%,3.18% 31.3%,3.61% 37.56%,4.19% 43.82%,4.91% 50.08%,5.78% 56.34%,6.79% 62.6%,8.09% 68.85%,9.54% 75.11%,11.27% 81.37%,13.29% 87.63%,15.46% 93.89%,17.63% 100%,100% 100%,100% 0%)}
+.image-text .image-text-card .image-text-band-2{clip-path:polygon(2.46% 0%,1.59% 6.26%,1.01% 12.52%,0.58% 18.78%,0.29% 25.04%,0% 31.3%,0% 37.56%,0.14% 43.82%,0.58% 50.08%,1.01% 56.34%,1.59% 62.6%,2.46% 68.85%,3.47% 75.11%,4.62% 81.37%,5.92% 87.63%,7.37% 93.89%,8.96% 100%,100% 100%,100% 0%)}
+.image-text .image-text-card .image-text-media-stylized .image-text-photo{z-index:20;clip-path:polygon(4.26% 0%,4.26% 6.26%,4.55% 12.52%,5.13% 18.78%,6% 25.04%,7.01% 31.3%,8.31% 37.56%,9.75% 43.82%,11.63% 50.08%,13.8% 56.34%,16.4% 62.6%,19.29% 68.85%,22.62% 75.11%,26.37% 81.37%,30.71% 87.63%,35.91% 93.89%,41.91% 100%,100% 100%,100% 0%)}
+.image-text .card-light{background-color:var(--color-page-bg);background-image:linear-gradient(110deg,var(--color-page-bg),var(--card-color, color-mix(in srgb,var(--color-secondary-tint) 35%,var(--color-page-bg))))}
+.image-text .card-dark{--scheme-text:var(--color-white);--scheme-eyebrow:var(--color-accent-tint);--scheme-link:var(--color-white);--scheme-link-hover:var(--color-accent-tint);--divider-color:var(--color-accent-tint);--h1-color:var(--color-white);--h2-color:var(--color-white);--h3-color:var(--color-white);--h4-color:var(--color-white);--h5-color:var(--color-white);--h6-color:var(--color-white);background-color:var(--card-color, var(--color-text))}
+.image-text .image-text-media-video{aspect-ratio:auto;border-radius:0}
+.image-text .image-text-card .image-text-media-video{align-self:center;aspect-ratio:auto;padding:var(--grid-gap)}
+.image-text .image-text-video{aspect-ratio:16 / 9;background-color:var(--video-thumb-bg, var(--color-dark));border-radius:var(--image-radius)}
+.image-text .image-text-video-thumb,.image-text .image-text-video iframe,.image-text .image-text-video video{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.image-text .image-text-video-thumb{object-fit:cover}
+.image-text .image-text-video-play{position:absolute;top:50%;left:50%;z-index:10;width:calc(var(--space-paragraph) * 4);height:calc(var(--space-paragraph) * 4);padding:0;color:var(--play-icon, var(--color-white));background-color:var(--play-bg, var(--color-primary));border:0;border-radius:50%;transform:translate(-50%,-50%);transition:background-color .3s ease}
+.image-text .image-text-video-play:hover,.image-text .image-text-video-play:focus-visible{background-color:var(--play-bg-hover, var(--color-primary-dark))}
+.image-text .image-text-video-play svg{width:40%;height:40%}
+@media (max-width:991.98px){.image-text .image-text-layout,.image-text-media-left .image-text-layout,.image-text .image-text-card{grid-template-columns:minmax(0,1fr);gap:var(--space-paragraph)}.image-text .image-text-card{gap:0}.image-text-mobile-media-first .image-text-media{order:-1}.image-text-mobile-text-first .image-text-media{order:1}}
+@media (max-width:767.98px){.image-text .image-text-video-play{width:calc(var(--space-paragraph) * 3);height:calc(var(--space-paragraph) * 3)}}
+@media (prefers-reduced-motion:reduce){.image-text .image-text-video-play{transition:none}}
