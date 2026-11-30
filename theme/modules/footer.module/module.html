@@ -48,7 +48,7 @@
     {% require_css %}
     <style>
     {% scope_css %}
-    .site-footer{background-image:linear-gradient(90deg,{{ bg.start.color or "var(--color-accent)" }},{{ bg.end.color or "var(--color-dark)" }})}
+    .site-footer{--footer-grad-start:{{ bg.start.color or "var(--color-accent)" }};--footer-grad-end:{{ bg.end.color or "var(--color-dark)" }}}
     {% end_scope_css %}
     </style>
     {% end_require_css %}

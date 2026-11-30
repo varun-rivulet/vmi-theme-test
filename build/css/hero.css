@@ -17,3 +17,4 @@
 .hero .hero-focus-center{object-position:center}
 .hero .hero-focus-right{object-position:right center}
 @media (max-width:991.98px){.hero .section-description{max-width:none}.hero .hero-layout,.hero-image-left .hero-layout{grid-template-columns:minmax(0,1fr);gap:var(--space-paragraph)}.hero-mobile-image-first .hero-media{order:-1}.hero-mobile-text-first .hero-media{order:1}.hero .hero-media{--hero-cx:70.6%;--hero-cy:55.6%;--hero-d:90.9%;aspect-ratio:382 / 252.5}.hero-image-left .hero-media{--hero-cx:29.4%}}
+@media (max-width:767.98px){.hero .section-buttons{margin-top:var(--space-content-button)}}

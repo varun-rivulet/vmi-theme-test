@@ -5,3 +5,4 @@
 - Deviations: first select option says "All topics" (Figma: "Select"); card title is H4, listing heading H3 sized as H5 in Secondary; card gap 56px (Figma 54).
 - Integrator: the "Stylized Image – Right" featured block may duplicate another agent's module CSS; the select styling is duplicated in partner-feature.css (could become one shared `.filter-select` rule in main.css).
 - Assets (File Manager /VMI Assets/Images): case-study-nurse-iv-drip.webp, case-study-clinicians-panel-meeting.webp.
+- Figma re-check (2026-11-30, measured at 1440/390): featured image now stretches to the full panel height (was 30px short); Topic label line-height 20 and select 48px tall (Figma); card body bottom padding 18. Remaining: eyebrow is 27px tall (theme eyebrow has no line-height, Figma 23) and the 1392px container at a 1440 viewport makes the heading wrap differently from the 1440 Figma frame.

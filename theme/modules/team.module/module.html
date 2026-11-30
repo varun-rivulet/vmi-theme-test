@@ -84,13 +84,14 @@
             {% set person_name = (item.person_name or "")|trim %}
             {% set has_bio = item.bio and (item.bio or "")|striptags|trim %}
             {% set bio_id = uid ~ "-bio-" ~ loop.index %}
+            {% set is_open = cards.open_first and loop.first and has_bio %}
             {% set href = item.link.url.href or "" %}
             {% set rel = [] %}
             {% if item.link.open_in_new_tab %}{% do rel.append("noopener") %}{% do rel.append("noreferrer") %}{% endif %}
             {% if item.link.no_follow %}{% do rel.append("nofollow") %}{% endif %}
             {% if item.link.sponsored %}{% do rel.append("sponsored") %}{% endif %}
             {% if item.link.user_generated_content %}{% do rel.append("ugc") %}{% endif %}
-            <article class="team-card" data-team-card>
+            <article class="team-card" data-team-card{% if is_open %} hidden{% endif %}>
               <div class="team-card-media">
                 {% if item.photo.src %}<img src="{{ resize_image_url(item.photo.src, 640) }}" alt="{{ item.photo.alt|escape_attr }}"{% if item.photo.width and item.photo.height %} width="{{ item.photo.width }}" height="{{ item.photo.height }}"{% endif %} loading="lazy">{% endif %}
               </div>
@@ -100,11 +101,11 @@
                 {% if (item.short_bio or "")|trim %}<p class="team-card-text">{{ item.short_bio|escape_html }}</p>{% endif %}
               </div>
               {% if has_bio %}
-                <button type="button" class="team-toggle team-card-toggle" aria-expanded="false" aria-controls="{{ bio_id }}" data-team-open><span class="visually-hidden">Read bio of {{ person_name|escape_html }}</span><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17.5" stroke="currentColor" stroke-width="2.5"/><path d="M20 12v16M12 20h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+                <button type="button" class="team-toggle team-card-toggle" aria-expanded="{{ 'true' if is_open else 'false' }}" aria-controls="{{ bio_id }}" data-team-open><span class="visually-hidden">Read bio of {{ person_name|escape_html }}</span><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17.5" stroke="currentColor" stroke-width="2.5"/><path d="M20 12v16M12 20h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
               {% endif %}
             </article>
             {% if has_bio %}
-              <div class="team-bio" id="{{ bio_id }}" hidden data-team-bio>
+              <div class="team-bio{% if is_open %} is-open{% endif %}" id="{{ bio_id }}"{% if not is_open %} hidden{% endif %} data-team-bio>
                 <div class="team-bio-media">
                   {% if item.photo.src %}<img src="{{ resize_image_url(item.photo.src, 1200) }}" alt="{{ item.photo.alt|escape_attr }}"{% if item.photo.width and item.photo.height %} width="{{ item.photo.width }}" height="{{ item.photo.height }}"{% endif %} loading="lazy">{% endif %}
                 </div>

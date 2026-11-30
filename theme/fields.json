@@ -1555,7 +1555,7 @@
                 "max": 400,
                 "step": 1,
                 "suffix": "px",
-                "default": 18
+                "default": 20
               },
               {
                 "type": "number",
@@ -1565,7 +1565,7 @@
                 "max": 400,
                 "step": 1,
                 "suffix": "px",
-                "default": 18
+                "default": 20
               },
               {
                 "type": "number",
@@ -1575,7 +1575,7 @@
                 "max": 400,
                 "step": 1,
                 "suffix": "px",
-                "default": 18
+                "default": 20
               }
             ]
           },
@@ -4642,19 +4642,19 @@
                 "default": {
                   "padding": {
                     "top": {
-                      "value": 12,
+                      "value": 10,
                       "units": "px"
                     },
                     "right": {
-                      "value": 16,
-                      "units": "px"
-                    },
-                    "bottom": {
                       "value": 12,
                       "units": "px"
                     },
+                    "bottom": {
+                      "value": 10,
+                      "units": "px"
+                    },
                     "left": {
-                      "value": 16,
+                      "value": 12,
                       "units": "px"
                     }
                   }
@@ -4671,7 +4671,7 @@
             "max": 60,
             "step": 1,
             "suffix": "px",
-            "default": 16
+            "default": 24
           }
         ]
       },

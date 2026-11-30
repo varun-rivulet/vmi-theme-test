@@ -77,47 +77,47 @@
           {% if has_description %}<div class="section-description">{{ module.description }}</div>{% endif %}
         </div>
       {% endif %}
-      <div class="customer-stories-slider" data-slider-scope>
-        <div class="swiper" data-slider="testimonial" data-slides-desktop="1.2277" data-slides-large-laptop="1.2277" data-slides-laptop="1.2277" data-slides-tablet="1.12" data-slides-mobile="1">
-          <div class="swiper-wrapper">
-            {% for item in stories %}
-              {% set tone = item.card_color if item.card_color in ["tan", "green", "blue"] else "green" %}
-              {% set name = (item.author_name or "")|trim %}
-              {% set org = (item.organization or "")|trim %}
-              {% set href = item.link.url.href or "" %}
-              {% set rel = [] %}
-              {% if item.link.open_in_new_tab %}{% do rel.append("noopener") %}{% do rel.append("noreferrer") %}{% endif %}
-              {% if item.link.no_follow %}{% do rel.append("nofollow") %}{% endif %}
-              {% if item.link.sponsored %}{% do rel.append("sponsored") %}{% endif %}
-              {% if item.link.user_generated_content %}{% do rel.append("ugc") %}{% endif %}
-              <div class="swiper-slide">
-                <article class="customer-stories-card customer-stories-card-{{ tone }}{% if not item.image.src %} has-no-image{% endif %}">
-                  {% if item.image.src %}
-                    <div class="customer-stories-media img-radius">
-                      <img src="{{ resize_image_url(item.image.src, 840) }}" alt="{{ item.image.alt|escape_attr }}"{% if item.image.width and item.image.height %} width="{{ item.image.width }}" height="{{ item.image.height }}"{% endif %} loading="lazy">
-                    </div>
-                  {% endif %}
-                  <div class="customer-stories-body">
-                    {% if (item.service_area or "")|trim %}<p class="customer-stories-eyebrow">{{ item.service_area|escape_html }}</p>{% endif %}
-                    {% if name or org %}<div class="customer-stories-name"><h3>{{ name|escape_html }}{% if name and org %}, {% endif %}{{ org|escape_html }}</h3></div>{% endif %}
-                    {% if (item.story or "")|striptags|trim %}<div class="customer-stories-text">{{ item.story }}</div>{% endif %}
-                    {% if (item.link_text or "")|trim and (href or is_in_editor) %}
-                      <a class="text-link has-arrow customer-stories-link"{% if href %} href="{{ href|escape_attr }}"{% endif %}{% if item.link.open_in_new_tab %} target="_blank"{% endif %}{% if rel %} rel="{{ rel|join(' ') }}"{% endif %}>{{ item.link_text|escape_html }}<svg class="btn-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                    {% endif %}
+    </div>
+    <div class="customer-stories-slider" data-slider-scope>
+      <div class="swiper" data-slider="testimonial" data-slider-peek data-slides-desktop="1.2277" data-slides-large-laptop="1.2277" data-slides-laptop="1.2277" data-slides-tablet="1.12" data-slides-mobile="1">
+        <div class="swiper-wrapper">
+          {% for item in stories %}
+            {% set tone = item.card_color if item.card_color in ["tan", "green", "blue"] else "green" %}
+            {% set name = (item.author_name or "")|trim %}
+            {% set org = (item.organization or "")|trim %}
+            {% set href = item.link.url.href or "" %}
+            {% set rel = [] %}
+            {% if item.link.open_in_new_tab %}{% do rel.append("noopener") %}{% do rel.append("noreferrer") %}{% endif %}
+            {% if item.link.no_follow %}{% do rel.append("nofollow") %}{% endif %}
+            {% if item.link.sponsored %}{% do rel.append("sponsored") %}{% endif %}
+            {% if item.link.user_generated_content %}{% do rel.append("ugc") %}{% endif %}
+            <div class="swiper-slide">
+              <article class="customer-stories-card customer-stories-card-{{ tone }}{% if not item.image.src %} has-no-image{% endif %}">
+                {% if item.image.src %}
+                  <div class="customer-stories-media img-radius">
+                    <img src="{{ resize_image_url(item.image.src, 840) }}" alt="{{ item.image.alt|escape_attr }}"{% if item.image.width and item.image.height %} width="{{ item.image.width }}" height="{{ item.image.height }}"{% endif %} loading="lazy">
                   </div>
-                </article>
-              </div>
-            {% endfor %}
-          </div>
+                {% endif %}
+                <div class="customer-stories-body">
+                  {% if (item.service_area or "")|trim %}<p class="customer-stories-eyebrow">{{ item.service_area|escape_html }}</p>{% endif %}
+                  {% if name or org %}<div class="customer-stories-name"><h3>{{ name|escape_html }}{% if name and org %}, {% endif %}{{ org|escape_html }}</h3></div>{% endif %}
+                  {% if (item.story or "")|striptags|trim %}<div class="customer-stories-text">{{ item.story }}</div>{% endif %}
+                  {% if (item.link_text or "")|trim and (href or is_in_editor) %}
+                    <a class="text-link has-arrow customer-stories-link"{% if href %} href="{{ href|escape_attr }}"{% endif %}{% if item.link.open_in_new_tab %} target="_blank"{% endif %}{% if rel %} rel="{{ rel|join(' ') }}"{% endif %}>{{ item.link_text|escape_html }}<svg class="btn-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                  {% endif %}
+                </div>
+              </article>
+            </div>
+          {% endfor %}
         </div>
-        {% if stories|length > 1 %}
-          <div class="customer-stories-nav flex items-center justify-center">
-            <button type="button" class="customer-stories-arrow customer-stories-prev" data-slider-prev><span class="visually-hidden">Previous story</span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 1.5 1.5 9l7 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <div class="customer-stories-pagination" data-slider-pagination></div>
-            <button type="button" class="customer-stories-arrow customer-stories-next" data-slider-next><span class="visually-hidden">Next story</span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18" fill="none" aria-hidden="true" focusable="false"><path d="m1.5 1.5 7 7.5-7 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-        {% endif %}
       </div>
+      {% if stories|length > 1 %}
+        <div class="container customer-stories-nav flex items-center justify-center">
+          <button type="button" class="customer-stories-arrow customer-stories-prev" data-slider-prev><span class="visually-hidden">Previous story</span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 1.5 1.5 9l7 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="customer-stories-pagination" data-slider-pagination></div>
+          <button type="button" class="customer-stories-arrow customer-stories-next" data-slider-next><span class="visually-hidden">Next story</span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18" fill="none" aria-hidden="true" focusable="false"><path d="m1.5 1.5 7 7.5-7 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      {% endif %}
     </div>
   </section>
 {% endif %}

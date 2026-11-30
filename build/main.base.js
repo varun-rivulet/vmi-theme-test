@@ -15,6 +15,15 @@ const getSlideCounts = (el, mode) => {
   });
 };
 
+const resolveSliderLength = (el, property) => {
+  const probe = document.createElement('div');
+  probe.style.cssText = `position:absolute;visibility:hidden;width:var(${property})`;
+  el.appendChild(probe);
+  const width = probe.getBoundingClientRect().width;
+  probe.remove();
+  return width || 0;
+};
+
 const initSliders = (root = document) => {
   if (typeof Swiper === 'undefined') return;
   root.querySelectorAll('[data-slider]').forEach((el) => {
@@ -23,8 +32,10 @@ const initSliders = (root = document) => {
     const scope = el.closest('[data-slider-scope]') || el.parentElement;
     const slideCount = el.querySelectorAll('.swiper-slide').length;
     const [desktop, largeLaptop, laptop, tablet, mobile] = getSlideCounts(el, mode);
-    const gap = parseFloat(getComputedStyle(el).getPropertyValue('--grid-gap')) || 0;
-    const tierOptions = (perView) => ({ slidesPerView: perView, loop: slideCount > perView });
+    const gapValue = parseFloat(getComputedStyle(el).getPropertyValue('--grid-gap'));
+    const gap = Number.isFinite(gapValue) ? gapValue : resolveSliderLength(el, '--grid-gap');
+    const peek = el.hasAttribute('data-slider-peek');
+    const tierOptions = (perView) => ({ slidesPerView: peek ? 'auto' : perView, loop: slideCount > perView });
     const options = {
       watchOverflow: true,
       spaceBetween: gap,
@@ -42,6 +53,11 @@ const initSliders = (root = document) => {
     const paginationEl = scope.querySelector('[data-slider-pagination]');
     if (nextEl && prevEl) options.navigation = { nextEl, prevEl };
     if (paginationEl) options.pagination = { el: paginationEl, clickable: true };
+    if (peek) {
+      const peekOffset = () => resolveSliderLength(el, '--slider-peek-offset');
+      options.slidesOffsetBefore = peekOffset;
+      options.slidesOffsetAfter = peekOffset;
+    }
     new Swiper(el, options);
     el.dataset.sliderInit = 'true';
   });

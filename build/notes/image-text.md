@@ -5,3 +5,4 @@
 - Sample sections: 05 plain, 06 light, 07 dark, all stylized image right (Figma 528:12390–12392).
 - Written after the build session was cut off by the usage limit; the module agent did not leave its own notes.
 - Open: compare against Figma (desktop 528:12382, mobile 532:12507) once the figma-unlimited plugin is connected; deviations not yet recorded.
+- Figma check 2026-11-30: desktop matches within 3px. Mobile card variants: image inset 24px on the left (358x339 at 430) and 24px gap to the text, as in Figma dark. Figma's mobile light card has its image outside the frame (no image shown); the module still shows it.

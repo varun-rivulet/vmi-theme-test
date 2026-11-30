@@ -6,3 +6,4 @@
 - Deviations: first option "All regions" (Figma "Select"); logo grid 8 / 6 / 4 / 2 columns; services heading 80px below the description as in Figma (32px ≤991.98).
 - Field "name" renamed to "partner_name" (HubSpot rejects a field named name).
 - Figma check (2026-11-30): intro eyebrow/heading gaps 24px; list title → Region 40px; Region label bold; logo placeholder text bold on one line (no inner padding); panel heading uses the H2 color (green), 24px to its text; Related Services list without extra item spacing; sample logo background #E2E7F0 (Figma; theme Secondary tint is grey).
+- Figma re-check (2026-11-30): list title→Region 36, Region label line-height 20, select→logos 36 (desktop); mobile: description→map 24, title→Region 24, select→logos 64, logo row gap 40.

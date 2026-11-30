@@ -35,5 +35,5 @@
 .image-text .image-text-video-play:hover,.image-text .image-text-video-play:focus-visible{background-color:var(--play-bg-hover, var(--color-primary-dark))}
 .image-text .image-text-video-play svg{width:40%;height:40%}
 @media (max-width:991.98px){.image-text .image-text-layout,.image-text-media-left .image-text-layout,.image-text .image-text-card{grid-template-columns:minmax(0,1fr);gap:var(--space-paragraph)}.image-text .image-text-card{gap:0}.image-text-mobile-media-first .image-text-media{order:-1}.image-text-mobile-text-first .image-text-media{order:1}}
-@media (max-width:767.98px){.image-text .image-text-video-play{width:calc(var(--space-paragraph) * 3);height:calc(var(--space-paragraph) * 3)}}
+@media (max-width:767.98px){.image-text .image-text-card .image-text-media-stylized{margin-left:var(--space-paragraph)}.image-text-mobile-media-first .image-text-card .image-text-content{padding-top:var(--space-paragraph)}.image-text .image-text-video-play{width:calc(var(--space-paragraph) * 3);height:calc(var(--space-paragraph) * 3)}}
 @media (prefers-reduced-motion:reduce){.image-text .image-text-video-play{transition:none}}

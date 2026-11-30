@@ -6,3 +6,4 @@
 - Deviations: Figma text inset 43px → calc(grid gap + paragraph/2) = 44px. Mobile Figma frame keeps 685px height; default mobile min-height 560 (text sets the real height). The overlay is an approximation of the Figma gradient (exact stops not readable via the MCP).
 - Open question: heading level H3 vs H2 (H2 renders 48px).
 - Figma check (2026-11-30): heading → description 24px (was 32), description → button 40px (was 48), text width 540 (Figma ~530; was 600). Figma mobile frame is unfinished (1440 wide); mobile heading is 40px there, the theme's H3 mobile size is smaller (theme setting, not changed).
+- Figma re-check (2026-11-30): desktop and mobile match within 5px (VMPS) / layout as designed (Consultation Promo); no changes.

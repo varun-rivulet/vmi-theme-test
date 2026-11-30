@@ -946,6 +946,14 @@
             "help_text": "2 columns at 991.98px and below, 1 column at 767.98px and below."
           },
           {
+            "type": "boolean",
+            "name": "open_first",
+            "label": "Open the first person's bio on load",
+            "display": "toggle",
+            "default": false,
+            "help_text": "On: the first person is shown as the open full bio above the cards when the page loads (only if that person has a full bio). Visitors can close it."
+          },
+          {
             "type": "color",
             "name": "start",
             "label": "Card start color",
