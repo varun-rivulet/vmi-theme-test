@@ -3,7 +3,7 @@
 .form-section .hs-form label{font-weight:700}
 .form-section .section-eyebrow{margin-bottom:var(--space-paragraph)}
 .form-section .form-section-main .section-title{--h3-color:var(--h2-color);--h4-color:var(--h2-color)}
-.form-section .form-section-form{margin-top:var(--space-content-button)}
+.form-section .form-section-form{margin-top:var(--space-lg)}
 .form-section .form-section-form:first-child{margin-top:0}
 .form-section .form-section-layout.has-image{display:grid;grid-template-columns:minmax(0,451fr) minmax(0,466fr);column-gap:var(--grid-gap)}
 .form-section .form-section-layout.has-side{display:grid;grid-template-columns:minmax(0,776fr) minmax(0,632fr);align-items:center;column-gap:var(--grid-gap)}

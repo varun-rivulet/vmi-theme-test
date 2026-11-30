@@ -1,10 +1,10 @@
 {# Customer Stories Slider #}
 .customer-stories{overflow-x:clip}
-.customer-stories .customer-stories-header{margin-bottom:calc(var(--space-content-button) + var(--space-xs))}
+.customer-stories .customer-stories-header{margin-bottom:calc(var(--space-lg) + var(--space-xs))}
 .customer-stories .customer-stories-header .section-eyebrow{margin-bottom:var(--grid-gap)}
-.customer-stories .swiper{overflow:visible;--grid-gap:var(--space-content-button)}
+.customer-stories .swiper{overflow:visible;--grid-gap:var(--space-lg)}
 .customer-stories .swiper-slide{height:auto}
-.customer-stories .customer-stories-card{position:relative;display:grid;grid-template-columns:minmax(0,419fr) minmax(0,601fr);align-items:center;column-gap:calc(var(--space-content-button) + var(--space-paragraph));height:100%;padding:var(--space-paragraph) var(--space-content-button) var(--space-paragraph) var(--space-paragraph);overflow:hidden;text-align:left;color:var(--story-text);background-image:linear-gradient(110deg,var(--story-start),var(--story-end));border-radius:var(--card-radius);--story-start:var(--story-green-start);--story-end:var(--story-green-end);--story-text:var(--color-white);--story-shape:color-mix(in srgb,var(--color-white) 16%,transparent)}
+.customer-stories .customer-stories-card{position:relative;display:grid;grid-template-columns:minmax(0,419fr) minmax(0,601fr);align-items:center;column-gap:calc(var(--space-lg) + var(--space-paragraph));height:100%;padding:var(--space-paragraph) var(--space-lg) var(--space-paragraph) var(--space-paragraph);overflow:hidden;text-align:left;color:var(--story-text);background-image:linear-gradient(110deg,var(--story-start),var(--story-end));border-radius:var(--card-radius);--story-start:var(--story-green-start);--story-end:var(--story-green-end);--story-text:var(--color-white);--story-shape:color-mix(in srgb,var(--color-white) 16%,transparent)}
 .customer-stories .customer-stories-card-blue{--story-start:var(--story-blue-start);--story-end:var(--story-blue-end)}
 .customer-stories .customer-stories-card-tan{--story-start:var(--story-tan-start);--story-end:var(--story-tan-end);--story-text:var(--color-text);--story-shape:var(--story-tan-end)}
 .customer-stories .customer-stories-card::before{content:"";position:absolute;top:-20.7%;left:65.8%;width:45.4%;aspect-ratio:528 / 488;background-color:var(--story-shape);-webkit-mask:url("{{ get_asset_url('../images/customer-stories-shape.svg') }}") no-repeat center / contain;mask:url("{{ get_asset_url('../images/customer-stories-shape.svg') }}") no-repeat center / contain;pointer-events:none}

@@ -1,4 +1,5 @@
 {# Hero #}
+.hero .section-buttons{margin-top:var(--space-lg)}
 .hero .hero-layout{grid-template-columns:minmax(0,675fr) minmax(0,765fr)}
 .hero-image-left .hero-layout{grid-template-columns:minmax(0,765fr) minmax(0,675fr)}
 .hero-image-left .hero-media{order:-1}

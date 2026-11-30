@@ -7,7 +7,7 @@
 .two-column-text .two-column-text-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .two-column-text .two-column-text-col-title{margin-bottom:calc(var(--space-paragraph) / 4)}
 .two-column-text .two-column-text-col-title > *{margin:0}
-.two-column-text .section-buttons{margin-top:var(--space-heading-content)}
+.two-column-text .section-buttons{margin-top:calc(var(--space-heading-content) + var(--space-xs) / 2)}
 .two-column-text .section-buttons:first-child{margin-top:0}
 .two-column-text .buttons-align-left{justify-content:flex-start}
 .two-column-text .buttons-align-center{justify-content:center}

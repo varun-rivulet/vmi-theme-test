@@ -8,7 +8,7 @@
 .vmps-overview .has-overlap .vmps-overview-panel{margin-top:-14.03%}
 .vmps-overview .vmps-overview-panel .section-eyebrow{margin-bottom:var(--grid-gap)}
 .vmps-overview .vmps-overview-panel .section-description{font-size:var(--fs-lg);line-height:var(--lh-lg)}
-.vmps-overview .vmps-overview-features{gap:var(--grid-gap);margin-top:var(--space-content-button)}
+.vmps-overview .vmps-overview-features{gap:var(--grid-gap);margin-top:var(--space-lg)}
 .vmps-overview .vmps-overview-features:first-child{margin-top:0}
 .vmps-overview .columns-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vmps-overview .columns-3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -16,7 +16,7 @@
 .vmps-overview .vmps-overview-feature-icon{margin-bottom:calc(var(--space-paragraph) + var(--space-xs))}
 .vmps-overview .vmps-overview-feature-icon img{display:block;width:125px;height:125px;object-fit:contain}
 .vmps-overview .vmps-overview-feature-title h3{margin:0 0 var(--space-paragraph);font-size:var(--fs-h5);color:var(--color-primary)}
-.vmps-overview .section-buttons{margin-top:var(--space-content-button)}
+.vmps-overview .section-buttons{margin-top:var(--space-lg)}
 .vmps-overview .buttons-align-center{justify-content:center}
 .vmps-overview .buttons-align-right{justify-content:flex-end}
 @media (max-width:1200.98px){.vmps-overview .vmps-overview-panel{width:56%}}
