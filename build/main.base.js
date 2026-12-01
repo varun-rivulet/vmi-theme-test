@@ -120,9 +120,20 @@ const initSiteHeader = (root = document) => {
       flyout.style.transition = '';
     };
 
+    const placeDropdown = (item) => {
+      const dropdown = item.querySelector(':scope > .site-header-dropdown');
+      if (!dropdown) return;
+      dropdown.style.marginLeft = '';
+      if (mobileQuery.matches) return;
+      const edge = (item.closest('.site-header-bar') || document.documentElement).getBoundingClientRect().right;
+      const overflow = dropdown.getBoundingClientRect().right - Math.min(edge, document.documentElement.clientWidth);
+      if (overflow > 0) dropdown.style.marginLeft = -Math.ceil(overflow) + 'px';
+    };
+
     const setItemOpen = (item, open) => {
       const toggle = getSubToggle(item);
       if (open && isSubItem(item)) placeFlyout(item);
+      if (open && !isSubItem(item)) placeDropdown(item);
       item.classList.toggle('is-open', open);
       if (toggle) toggle.setAttribute('aria-expanded', String(open));
       if (!open) {

@@ -4,7 +4,7 @@
 .hero-image-left .hero-layout{grid-template-columns:minmax(0,765fr) minmax(0,675fr)}
 .hero-image-left .hero-media{order:-1}
 .hero .hero-single{grid-template-columns:minmax(0,1fr)}
-.hero .section-description{max-width:80%;font-size:var(--fs-lg);line-height:var(--lh-lg)}
+.hero .section-description{max-width:80%;font-size:var(--fs-h5);font-weight:var(--h5-weight);line-height:var(--lh-h5)}
 .hero .hero-media{--hero-cx:74.3%;--hero-cy:50%;--hero-d:86.1%;aspect-ratio:765 / 507;border-radius:var(--image-radius)}
 .hero-image-left .hero-media{--hero-cx:25.7%}
 .hero .hero-ring,.hero .hero-media-stylized .hero-image{position:absolute;top:var(--hero-cy);left:var(--hero-cx);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}

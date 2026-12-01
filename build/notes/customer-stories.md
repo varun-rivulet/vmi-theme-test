@@ -7,3 +7,4 @@
 - Deviations: header→cards 56px (Figma 59, token-based); card right padding 48 (Figma 52). Figma dots are all solid; we keep an active state (inactive 40%). At 1440 and narrower the previous card is off-screen (gap 48 > gutter 24), as in the Figma geometry.
 - Global (not this module): Figma mobile H2 ≈ 48px, theme H2 mobile token is 32.
 - Add at least 4 stories so the loop shows a card on both sides.
+- QA report fixes (2026-12-01): story card eyebrow line-height 1.25 (22.5px) like every other eyebrow.

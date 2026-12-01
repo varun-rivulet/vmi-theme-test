@@ -6,3 +6,4 @@
 - Icons were drawn as clean SVGs (Figma only exports PNG): vmps-icon-hospital/monitor/shield/banner.svg in File Manager; photo clinicians-team-discussion.webp. Icon size is fixed at 125px in CSS.
 - Figma check (2026-11-30): feature titles Primary green, panel description Body LG (20/30), mobile panel padding 24, mobile overlap -64.5%, mobile feature gap 32 and panel→features / features→button 56. Figma mobile panel heading stays 40px (theme mobile H3 token is 28): theme-level, not changed. Mobile feature text is 339px wide inset in Figma (at 430); ours uses the full container.
 - Figma re-check (2026-11-30): desktop and mobile match within 5px (VMPS) / layout as designed (Consultation Promo); no changes.
+- QA report fixes (2026-12-01): mobile overlap is now fixed (24 x -9 = -216px) instead of -64.5% of the width, and the photo is 4:3 from 576 to 767 (2:3 only <=575.98), so it never runs under the feature list.

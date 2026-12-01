@@ -1144,15 +1144,10 @@
             "label": "Card color 3",
             "show_opacity": false,
             "default": {
-              "color": null,
+              "color": "#79C7C9",
               "opacity": 100
             },
-            "help_text": "Cards 3 and 6. Defaults to the theme Primary tint color.",
-            "inherited_value": {
-              "property_value_paths": {
-                "color": "theme.global_colors.primary_tint.color"
-              }
-            }
+            "help_text": "Cards 3 and 6."
           },
           {
             "type": "color",
@@ -1180,7 +1175,7 @@
                 "Dark (theme Text color)"
               ]
             ],
-            "default": "dark",
+            "default": "light",
             "help_text": "Pick the one that reads best on the card color (contrast at least 4.5:1)."
           }
         ]

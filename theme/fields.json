@@ -277,7 +277,7 @@
         "default": {
           "font": "Plus Jakarta Sans",
           "font_set": "GOOGLE",
-          "variant": "400",
+          "variant": "500",
           "fallback": "sans-serif"
         },
         "visibility": {
@@ -1433,7 +1433,7 @@
               }
             },
             "default": {
-              "variant": "400"
+              "variant": "500"
             },
             "visibility": {
               "hidden_subfields": {

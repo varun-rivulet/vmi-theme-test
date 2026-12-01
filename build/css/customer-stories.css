@@ -15,7 +15,7 @@
 .customer-stories .customer-stories-card.has-no-image{grid-template-columns:minmax(0,1fr)}
 .customer-stories .customer-stories-card.has-no-image .customer-stories-body{grid-column:1}
 .customer-stories .customer-stories-body{grid-column:2}
-.customer-stories .customer-stories-eyebrow{margin:0 0 var(--space-paragraph);font-family:var(--eyebrow-font);font-synthesis:var(--eyebrow-synth);font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);letter-spacing:var(--eyebrow-spacing);text-transform:var(--eyebrow-transform);color:inherit}
+.customer-stories .customer-stories-eyebrow{margin:0 0 var(--space-paragraph);font-family:var(--eyebrow-font);font-synthesis:var(--eyebrow-synth);font-size:var(--eyebrow-size);font-weight:var(--eyebrow-weight);line-height:1.25;letter-spacing:var(--eyebrow-spacing);text-transform:var(--eyebrow-transform);color:inherit}
 .customer-stories .customer-stories-name h3{margin:0 0 var(--space-paragraph);font-size:var(--fs-h4);color:inherit}
 .customer-stories .customer-stories-text{color:inherit}
 .customer-stories .customer-stories-text p{margin-bottom:var(--space-xs)}
