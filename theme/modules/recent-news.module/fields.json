@@ -141,7 +141,7 @@
             "Text link"
           ]
         ],
-        "default": "accent",
+        "default": "white-outline",
         "help_text": "Cards whose text is Dark (Style > Post cards)."
       },
       {
@@ -1175,7 +1175,7 @@
                 "Dark (theme Text color)"
               ]
             ],
-            "default": "light",
+            "default": "dark",
             "help_text": "Pick the one that reads best on the card color (contrast at least 4.5:1)."
           }
         ]

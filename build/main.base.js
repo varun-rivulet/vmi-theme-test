@@ -279,3 +279,49 @@ const initSiteHeader = (root = document) => {
 };
 
 initSiteHeader();
+
+const initHeaderSearch = (root = document) => {
+  root.querySelectorAll('.site-header-search').forEach((form) => {
+    if (form.dataset.searchInit === 'true') return;
+    form.dataset.searchInit = 'true';
+    const input = form.querySelector('input');
+    const button = form.querySelector('button');
+    const mobile = window.matchMedia('(max-width: 767.98px)');
+    let closeTimer = null;
+    const setOpen = (open) => {
+      clearTimeout(closeTimer);
+      if (open) {
+        form.classList.remove('is-closing');
+        form.classList.add('is-open');
+        return;
+      }
+      if (!form.classList.contains('is-open') || form.classList.contains('is-closing')) return;
+      form.classList.add('is-closing');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      closeTimer = setTimeout(() => form.classList.remove('is-open', 'is-closing'), reduced ? 0 : 200);
+    };
+    button.addEventListener('click', (event) => {
+      if (!mobile.matches) return;
+      if (form.classList.contains('is-open')) {
+        if (input.value.trim()) return;
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      event.preventDefault();
+      setOpen(true);
+      input.focus();
+    });
+    document.addEventListener('click', (event) => {
+      if (!form.contains(event.target) && !input.value) setOpen(false);
+    });
+    form.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      button.focus();
+    });
+    mobile.addEventListener('change', () => setOpen(false));
+  });
+};
+
+initHeaderSearch();

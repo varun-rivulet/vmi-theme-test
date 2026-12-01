@@ -378,7 +378,7 @@
             "max": 80,
             "step": 1,
             "suffix": "px",
-            "default": 24
+            "default": 20
           }
         ]
       },
