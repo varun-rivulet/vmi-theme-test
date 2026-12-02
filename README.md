@@ -22,6 +22,24 @@ library/               modules that are not in the theme but ready to reuse (nev
 
 `.hsignore` keeps `docs/`, `CLAUDE.md` and this README out of uploads. `.gitignore` keeps `hubspot.config.yml` (CLI credentials) out of git.
 
+## Start a new project
+
+1. Clone the repo into a new folder: `git clone <repo url> <client>-website`.
+2. In `qa/`, run `npm install`. Create your own `qa/.env` with the HubSpot token for your dev portal (`HUBSPOT_QA_TOKEN`). Never commit or share it.
+3. Open the folder in VS Code with Claude Code. It reads `CLAUDE.md` (all rules and approved decisions) automatically; the workflow is in `.claude/skills/design-to-hubspot/SKILL.md`.
+4. Send one message with the design and the portal. Starter message to paste and fill in:
+
+```
+New project <client>.
+Design: <Figma link with node-id, or PDF/screenshots in Design/>.
+Dev portal ID: <portal id> (dev/sandbox only).
+Pages: <e.g. home and about>.
+Follow the design-to-hubspot skill.
+```
+
+5. Claude extracts the design values and asks you to approve them, then updates the theme settings, the header and footer, the Base Module, and the page modules one at a time. Each module's field plan needs your approval first. It uploads to the dev portal only and compares screenshots with the design.
+6. You approve at each gate and test the pages. Commits happen only when you ask.
+
 ## Vendor versions
 
 | Library | Version | Files |
